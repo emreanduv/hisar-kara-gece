@@ -1311,6 +1311,7 @@ function showResult(){
       '<table><tr><td>Leş</td><td>'+B.kills+'</td></tr><tr><td>Ganimet</td><td>'+B.goldEarned+' akçe</td></tr><tr><td>Hazine</td><td>'+S.gold+' akçe</td></tr></table>';
     ra.innerHTML='';addAct(ra,'Harita','gray',()=>show('levels'));addAct(ra,'Ordugâh','gray',()=>show('camp'));addAct(ra,'Tekrar ▸','',()=>openPrep(B.i));
   }
+  if(B.win&&B.ilk&&window.BildirimOrtak)BildirimOrtak.basari();
   if(puanSorulsunMu(B.win,B.ilk,B.i,B.stars)){rb.appendChild(puanKutusu());puanSoruldu();}
   document.getElementById('ovRes').classList.add('on');
   if(window.HISAR&&window.HISAR.onResult)window.HISAR.onResult({win:B.win,stars:B.stars,last,rk,kills:B.kills,gold:B.goldEarned,bonus:B.bonus,hazine:S.gold,i:B.i,ad:B.L.ad,left:B.left,leftGot:B.leftGot});
@@ -1605,6 +1606,7 @@ function renderSettings(){
   satir('Rehber ipuçları','Yeni bir şeyle ilk karşılaştığında kısa ipucu',d.kapali?'Kapalı':'Açık',d.kapali?'gray':'',()=>{const x=rhDurum();x.kapali=!x.kapali;rhKaydet(x);renderSettings();});
   satir('Nasıl Oynanır','Bütün ipuçları ve Divan\'ın talimatı','Aç','gray',()=>openHelp('settings'));
   if(mobil())satir('Oyunu puanla','Mağazanın kendi puan ekranı açılır','★ Puan ver','',puanVer);
+  if(window.BildirimOrtak&&BildirimOrtak.var()){const ba=BildirimOrtak.acikMi();satir('Bildirimler','Surlardan haber: gece baskınları, kervanlar, Divan',ba?'Açık':'Kapalı',ba?'':'gray',async()=>{await BildirimOrtak.degistir();renderSettings();});}
   satir('Arkadaşına öner','Oyunu paylaş','Paylaş','gray',()=>paylas());
   satir('Görüş ve öneri','Hazır bir e-posta açılır; sürüm ve ilerlemen eklenir','Bize yaz','gray',bizeYaz);
   satir('Gizlilik politikası','Oyun hiçbir kişisel veri toplamaz','Oku','gray',()=>{try{window.open('https://emreanduv.github.io/hisar/','_blank');}catch(e){}});
@@ -1636,5 +1638,6 @@ window.HISAR={startLevel,step,trySpawn,fire,endGame,power,POWERS,PW,pwCost,UNIT_
     if(!ar&&!vr)return;window.HISAR.xrModes={ar,vr};document.body.classList.add('xr-ok');import('./vr.js').catch(e=>console.warn('VR yüklenemedi',e));});})();
 </script>
 <script>/* Ekran uyanık kalsın (web, PWA, VR tarayıcı): dokunulmasa da kararmasın */(function(){var k=null;function al(){try{if(!k&&navigator.wakeLock&&document.visibilityState==='visible')navigator.wakeLock.request('screen').then(function(x){k=x;x.addEventListener('release',function(){k=null;});}).catch(function(){});}catch(e){}}['pointerdown','keydown','touchend'].forEach(function(e){addEventListener(e,al,{passive:true});});document.addEventListener('visibilitychange',al);al();})();</script>
+<script src="bildirim-ortak.js"></script><script src="bildirim-paket.js"></script>
 </body>
 </html>
