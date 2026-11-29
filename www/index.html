@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="tr">
-<head><script src="ses-kurtarici.js"></script><script src="dil-en.js"></script><script src="dil.js"></script>
+<head><script src="ses-kurtarici.js"></script><script src="titresim.js"></script><script src="dil-en.js"></script><script src="dil.js"></script>
 <meta charset="utf-8"><script src="esitle.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#1e2e21"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="ikon-192.png">
@@ -1311,7 +1311,7 @@ function showResult(){
       '<table><tr><td>Leş</td><td>'+B.kills+'</td></tr><tr><td>Ganimet</td><td>'+B.goldEarned+' akçe</td></tr><tr><td>Hazine</td><td>'+S.gold+' akçe</td></tr></table>';
     ra.innerHTML='';addAct(ra,'Harita','gray',()=>show('levels'));addAct(ra,'Ordugâh','gray',()=>show('camp'));addAct(ra,'Tekrar ▸','',()=>openPrep(B.i));
   }
-  if(B.win&&B.ilk&&window.BildirimOrtak)BildirimOrtak.basari();
+  if(B.win&&B.ilk&&window.BildirimOrtak)(BildirimOrtak.basari(), window.Titresim && Titresim.basari());
   if(puanSorulsunMu(B.win,B.ilk,B.i,B.stars)){rb.appendChild(puanKutusu());puanSoruldu();}
   document.getElementById('ovRes').classList.add('on');
   if(window.HISAR&&window.HISAR.onResult)window.HISAR.onResult({win:B.win,stars:B.stars,last,rk,kills:B.kills,gold:B.goldEarned,bonus:B.bonus,hazine:S.gold,i:B.i,ad:B.L.ad,left:B.left,leftGot:B.leftGot});
