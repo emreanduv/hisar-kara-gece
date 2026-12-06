@@ -35,6 +35,8 @@ window.DIL_EN = {
 "Sefer:": "Campaign:",
 "Sefer Hazırlığı:": "Campaign Prep:",
 "Klavye:": "Keyboard:",
+"Lisanslar ve kaynaklar:": "Licenses and sources:",
+"çizimler ve müzik Mr. Anduv!; ses efektleri OpenGameArt CC0 (artisticdude, rubberduck); three.js (MIT)": "art and music by Mr. Anduv!; sound effects OpenGameArt CC0 (artisticdude, rubberduck); three.js (MIT)",
 "Bereket:": "Bounty:",
 "Sürü:": "Swarm:",
 "Dev:": "Giant:",
