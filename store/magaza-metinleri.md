@@ -4,7 +4,7 @@
 - Uygulama adı: **Hisar: Kara Gece**
 - Paket / Bundle ID: `com.anduv.hisar`
 - Kategori: Oyun → Strateji (alt tür: Kule / Kale Savunması)
-- Fiyat: Ücretsiz, reklamsız, uygulama içi satın alma yok
+- Fiyat: 1,99 $ (ücretsiz indirme + oyun içinde tek seferlik Tam Sürüm); reklamsız. Tam Sürüm kilidi henüz kodda yok, gelene kadar oyun tamamen açık (Gelişim Defteri G70 ⏳).
 - Yaş sınıflandırması: Hafif fantastik şiddet (kan yok). Beklenen: Google Play IARC 7+ / PEGI 7, Apple 9+
 - Veri toplama: Yok (ilerleme yalnızca cihazda saklanır)
 - Diller: Türkçe

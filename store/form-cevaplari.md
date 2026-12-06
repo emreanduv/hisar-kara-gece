@@ -34,7 +34,7 @@
 - **App Privacy:** Data Not Collected
 - **Şifreleme (Export Compliance):** Hayır. Projeye zaten işlendi (`ITSAppUsesNonExemptEncryption = NO`).
 - **İçerik hakları:** Üçüncü taraf içerik yok. Tüm görseller ve sesler oyun içinde üretiliyor.
-- **Fiyat:** Ücretsiz · **Erişilebilirlik:** Tüm ülkeler
+- **Fiyat:** Mağaza formunda "Ücretsiz" (indirme ücretsiz); oyun içinde Tam Sürüm 1,99 $ · **Erişilebilirlik:** Tüm ülkeler
 - **Destek URL'si:** gizlilik politikası linki (ya da ileride bir web sayfası) · **Pazarlama URL'si:** boş bırakılabilir
 - **İnceleme notu (Review Notes):** "Hisar: Kara Gece is a fully offline side-scrolling fortress defense game. No login, no ads, no in-app purchases, no data collection. Rotate to landscape to play."
 - **Telif:** © 2026 Emre Anduv
