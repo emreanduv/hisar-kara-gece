@@ -1,5 +1,11 @@
 /* Hisar: Kara Gece — İngilizce sözlük (Mr. Anduv! dil paketi: dil.js). Yerel adlar (Alp Er, Sekban, Akıncı, Deli, Ozan, akçe, Gulyabani, Albastı, Karakoncolos, Tepegöz, Yelbegen, Erlik) özgün kalır. Üretim: araclar/ceviri (sozluk*.py → yap.py). */
 window.DIL_EN = {
+"Tam Sürüm": "Full Version",
+"★ Tam Sürüm": "★ Full Version",
+"Bütün bölgeler ve Kara Kule, tek seferlik": "Every region and the Black Tower, one-time",
+"Satın alımı geri yükle": "Restore purchase",
+"Bu hesapta daha önce alındıysa açar": "Unlocks it if bought on this account before",
+"Geri yükle": "Restore",
 "Hisar": "Hisar",
 "HİSAR": "HİSAR",
 "Hisar: Kara Gece": "Hisar: Kara Gece",

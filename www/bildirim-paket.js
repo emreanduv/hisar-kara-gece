@@ -26,3 +26,4 @@ BildirimOrtak.kur({
   renk: { zemin: '#14121c', yazi: '#f0e8d8', vurgu: '#e0a64a' }
 });
 if (window.Vitrin) /* Vitrin (P06): Diğer oyunlarımız */ Vitrin.kur({ urun: 'hisar', dil: () => (window.DIL && DIL.kod) || 'tr', menuDugmesi: '#bShare', renk: { zemin: '#14121c', yazi: '#f0e8d8', vurgu: '#e0a64a' } });
+if (window.TamSurum) /* Tam Sürüm (G70); Ayarlar satırları oyunun kendi renderSettings'inde */ TamSurum.kur({ urun: 'com.anduv.hisar.tamsurum', anahtar: 'hisar-tam', dil: () => (window.DIL && DIL.kod) || 'tr', menuDugmesi: '#bShare', goc: () => { try { return (JSON.parse(localStorage.getItem('hisar_kara_gece_v1') || '{}').unlocked || 1) > 100; } catch (e) { return false; } }, renk: { zemin: '#14121c', yazi: '#f0e8d8', vurgu: '#e0a64a' } });
