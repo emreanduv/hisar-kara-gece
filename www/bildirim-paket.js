@@ -25,3 +25,4 @@ BildirimOrtak.kur({
   kayitAnahtari: /^hisar_/,
   renk: { zemin: '#14121c', yazi: '#f0e8d8', vurgu: '#e0a64a' }
 });
+if (window.Vitrin) /* Vitrin (P06): Diğer oyunlarımız */ Vitrin.kur({ urun: 'hisar', dil: () => (window.DIL && DIL.kod) || 'tr', menuDugmesi: '#bShare', renk: { zemin: '#14121c', yazi: '#f0e8d8', vurgu: '#e0a64a' } });
