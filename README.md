@@ -1,5 +1,13 @@
 # Hisar: Kara Gece
 
+<!-- mr-anduv:bas -->
+> **Anadolu efsane yaratıklarına karşı yandan görünüşlü hisar savunma oyunu. iOS ve Android.**
+>
+> [Gizlilik](https://emreanduv.github.io/hisar/) · [Bütün oyunlarımız](https://emreanduv.github.io/)
+>
+> Fiyat: 1,99 $ (ücretsiz indirme + oyun içinde Tam Sürüm), reklamsız. *Bir Mr. Anduv! yapımıdır.*
+<!-- mr-anduv:son -->
+
 Yandan görünümlü kale savunma (lane defense) oyunu. Tema ve bütün içerik özgün: Anadolu efsanelerinden yaratıklar (gulyabani, albastı, hortlak, karakoncolos, Tepegöz), lisanslı film/marka unsuru yok.
 
 ## Klasörler
