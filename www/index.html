@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="tr">
-<head><script src="ses-kurtarici.js?v=5"></script><script src="titresim.js"></script><script src="ornek-ses.js"></script><script src="dil-en.js"></script><script src="dil.js"></script>
+<head><script src="ses-kurtarici.js?v=6"></script><script src="ses-ayar.js"></script><script src="titresim.js"></script><script src="ornek-ses.js"></script><script src="dil-en.js"></script><script src="dil.js"></script>
 <meta charset="utf-8"><script src="esitle.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#1e2e21"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="ikon-192.png">
@@ -598,8 +598,10 @@ function audio(){
 function unlockAudio(){if(!S.sound)return;const a=audio();if(a&&a.state==='suspended')a.resume();}
 window.SesKurtarici&&SesKurtarici.yenidenKur(()=>{AC=null;AMB=null});
 ['pointerdown','keydown','touchend'].forEach(ev=>addEventListener(ev,unlockAudio,{passive:true}));
+// Ayarlar › Müzik / Ses efektleri ayrı ayrı kapanır (ortak ses-ayar.js, G150). Uzaktan davul müziktir (muzikCal), gerisi efekt.
+let muzikCal=false;const sesIzin=()=>!window.SesAyar||(muzikCal?SesAyar.muzik():SesAyar.efekt());
 function ok(key,gap){
-  if(!S.sound||!audio()||AC.state!=='running')return false;
+  if(!S.sound||!audio()||AC.state!=='running'||!sesIzin())return false;
   const now=performance.now();if(key){if(lastSnd[key]&&now-lastSnd[key]<(gap||60))return false;lastSnd[key]=now;}
   return voices<28;
 }
@@ -607,11 +609,13 @@ const ornek=(ad,o)=>!!(window.OrnekSes&&OrnekSes.cal(ad,o));
 const tit=k=>{try{window.Titresim&&Titresim[k]();}catch(e){}};
 function env(g,t,a,peak,dec){g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(0.0001,t+a+dec);}
 function tone(type,f0,f1,dur,vol,delay,dest){
+  if(!sesIzin())return {};
   const t=AC.currentTime+(delay||0),o=AC.createOscillator(),g=AC.createGain();o.type=type;
   o.frequency.setValueAtTime(f0,t);if(f1&&f1!==f0)o.frequency.exponentialRampToValueAtTime(f1,t+dur);
   env(g,t,0.005,vol,dur);o.connect(g);g.connect(dest||MASTER);voices++;o.onended=()=>voices--;o.start(t);o.stop(t+dur+0.05);return o;
 }
 function noise(type,f0,f1,dur,vol,delay,q){
+  if(!sesIzin())return;
   const t=AC.currentTime+(delay||0),s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();
   s.buffer=NOISE;s.loop=true;f.type=type;f.Q.value=q||1;f.frequency.setValueAtTime(f0,t);if(f1&&f1!==f0)f.frequency.exponentialRampToValueAtTime(f1,t+dur);
   env(g,t,0.004,vol,dur);s.connect(f);f.connect(g);g.connect(MASTER);voices++;s.onended=()=>voices--;s.start(t,Math.random());s.stop(t+dur+0.05);
@@ -669,16 +673,16 @@ const SFX={
 // savaş ortamı: hafif rüzgâr ve uzaktan davul
 function ambience(on){
   if(!audio())return;
-  if(on&&S.sound&&!AMB){
+  if(on&&S.sound&&(!window.SesAyar||SesAyar.efekt())&&!AMB){
     const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain(),l=AC.createOscillator(),lg=AC.createGain();
     s.buffer=NOISE;s.loop=true;f.type='lowpass';f.frequency.value=420;f.Q.value=0.7;g.gain.value=0.035;
     l.frequency.value=0.13;lg.gain.value=180;l.connect(lg);lg.connect(f.frequency);
     s.connect(f);f.connect(g);g.connect(MASTER);s.start();l.start();AMB={s,l,g,drumT:0};
-  }else if((!on||!S.sound)&&AMB){try{AMB.g.gain.setTargetAtTime(0.0001,AC.currentTime,0.2);AMB.s.stop(AC.currentTime+0.6);AMB.l.stop(AC.currentTime+0.6);}catch(e){}AMB=null;}
+  }else if((!on||!S.sound||(window.SesAyar&&!SesAyar.efekt()))&&AMB){try{AMB.g.gain.setTargetAtTime(0.0001,AC.currentTime,0.2);AMB.s.stop(AC.currentTime+0.6);AMB.l.stop(AC.currentTime+0.6);}catch(e){}AMB=null;}
 }
 function ambienceTick(dt){
   if(!AMB||!B||B.paused||B.over||AC.state!=='running')return;
-  AMB.drumT-=dt;if(AMB.drumT<=0){AMB.drumT=2.4;const v=0.06+(REGIONS[B.L.region].st*0.02);tone('sine',62,42,0.3,v);tone('sine',62,42,0.25,v*0.7,0.3);}
+  AMB.drumT-=dt;if(AMB.drumT<=0){AMB.drumT=2.4;const v=0.06+(REGIONS[B.L.region].st*0.02);muzikCal=true;try{tone('sine',62,42,0.3,v);tone('sine',62,42,0.25,v*0.7,0.3);}finally{muzikCal=false;}}
 }
 document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden)AC.suspend();else if(S.sound)AC.resume();});
 
@@ -1476,7 +1480,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('.btn,.rtab,.lv,
    Test ekibinin önerileri (Malazgirt Akıncıları 1.6 / Champion Battle Manager 4.4 ile aynı paket):
    ilk karşılaşmada kısa ipucu kartı, Nasıl Oynanır'da bütün ipuçları, uygulama içinden puan (mobil),
    arkadaşına öner, "Bize yaz" hazır e-postası, Verilerimi sil. Hiçbir veri toplanmaz. */
-const SURUM='1.3.9';
+const SURUM='1.3.10';
 const RKEY='hisar_rehber_v1',PKEY='hisar_puan_v1';
 const IOS_ID='';// App Store kimliği belli olunca yaz (ör. '6750000000'); boşken iOS'ta mağaza bağlantısı yerine site kullanılır
 const jOku=(k,v)=>{try{const r=localStorage.getItem(k);return r?JSON.parse(r):v;}catch(e){return v;}};
@@ -1610,6 +1614,8 @@ function renderSettings(){
   const satir=(ad,acik,dug,cls,fn)=>{const tr=document.createElement('tr');tr.innerHTML='<td><div class="unm"></div><div class="ud"></div></td><td></td>';
     tr.querySelector('.unm').textContent=ad;tr.querySelector('.ud').textContent=acik;const b=document.createElement('div');b.className='btn '+(cls||'');b.textContent=dug;b.onclick=fn;tr.lastChild.appendChild(b);t.appendChild(tr);};
   satir('Ses','Savaş sesleri ve gece ambiyansı',S.sound?'Açık':'Kapalı',S.sound?'':'gray',()=>{S.sound=!S.sound;save();if(S.sound){unlockAudio();setTimeout(()=>SFX.click(),30);}else ambience(false);renderSettings();});
+  if(window.SesAyar){const sa=(k,ad,acik)=>{const v=SesAyar[k]();satir(ad,acik,v?'Açık':'Kapalı',v?'':'gray',()=>{SesAyar.ayarla(k,!v);if(k==='efekt'&&!SesAyar.efekt())ambience(false);if(SesAyar[k]())setTimeout(()=>SFX.click(),30);renderSettings();});};
+    sa('muzik','Müzik','Uzaktan mehter davulu; Spotify dinlerken kapat');sa('efekt','Ses efektleri','Kılıç, ok, top ve gece ambiyansı');}
   satir('Dil · Language','Şu an: '+(window.DIL?DIL.ad():'Türkçe'),'Değiştir','gray',()=>{if(window.DIL)DIL.degistir();});
   satir('Rehber ipuçları','Yeni bir şeyle ilk karşılaştığında kısa ipucu',d.kapali?'Kapalı':'Açık',d.kapali?'gray':'',()=>{const x=rhDurum();x.kapali=!x.kapali;rhKaydet(x);renderSettings();});
   satir('Nasıl Oynanır','Bütün ipuçları ve Divan\'ın talimatı','Aç','gray',()=>openHelp('settings'));
