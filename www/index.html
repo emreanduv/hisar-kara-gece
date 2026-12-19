@@ -961,7 +961,7 @@ function mkUnit(side,def,look,m,x){
     spd:def.spd*(0.92+Math.random()*0.16),ranged:!!def.ranged,splash:def.splash||0,cdT:Math.random()*0.3,walk:Math.random()*6,atkA:0,hitT:0,state:'walk',
     look,sc,mounted:!!def.mounted,gold:def.gold||0,boss:!!def.boss,id:def.id,r:def.r||0};
 }
-/* Tam Sürüm (G70, 1,99 $; G142 23 kuralı): ilk 23 gece ve Sonsuz Dalga açık; 23'ü geçmiş satın almamış oyuncuya bir sonraki 23 katında kilit; sonraki bölgeler tek seferlik Tam Sürüm'le.
+/* Tam Sürüm (G70, 1,99 $; G142 38 kuralı): ilk 38 gece ve Sonsuz Dalga açık; 38'i geçmiş satın almamış oyuncuya bir sonraki 38 katında kilit; sonraki bölgeler tek seferlik Tam Sürüm'le.
    Kilit gece seçilirken, savaşın ortasında değil. Ortak: tam-surum.js */
 function startLevel(i,opt){
   if(!(opt&&opt.endless)&&window.TamSurum&&TamSurum.kilitVar(i+1,S.unlocked)){TamSurum.ac(()=>startLevel(i,opt),null,TamSurum.sinir(S.unlocked));return;}
