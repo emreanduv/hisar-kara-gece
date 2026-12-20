@@ -257,6 +257,8 @@ window.DIL_EN = {
 "Müzik": "Music",
 "Uzaktan mehter davulu; Spotify dinlerken kapat": "Distant mehter drum; turn off while listening to Spotify",
 "Ses efektleri": "Sound effects",
+"Grafik": "Graphics",
+"Otomatik cihaza göre seçer; Düşük ışıltıyı azaltır, pil ve ısı için": "Auto picks for your device; Low trims the glow for battery and heat",
 "Kılıç, ok, top ve gece ambiyansı": "Swords, arrows, cannons and the night ambience",
 "Ses: {0}": "Sound: {0}",
 "Mola": "Pause",
