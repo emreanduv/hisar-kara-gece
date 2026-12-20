@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="tr">
-<head><script src="ses-kurtarici.js?v=6"></script><script src="ses-ayar.js"></script><script src="titresim.js"></script><script src="ornek-ses.js"></script><script src="dil-en.js"></script><script src="dil.js"></script>
+<head><script src="ses-kurtarici.js?v=6"></script><script src="ses-ayar.js"></script><script src="grafik-ayar.js"></script><script src="titresim.js"></script><script src="ornek-ses.js"></script><script src="dil-en.js"></script><script src="dil.js"></script>
 <meta charset="utf-8"><script src="esitle.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#1e2e21"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="ikon-192.png">
@@ -1605,7 +1605,7 @@ function puanKutusu(){
 function verileriSil(){
   sor('Verilerimi sil','Bu cihazdaki bütün oyun verilerin silinecek: açılan bölümler, yıldızlar, akçe, Ordugâh geliştirmeleri, ses ayarı ve rehber. <b>Geri alınamaz.</b><br><br>Oyun hiçbir veriyi bize göndermez; silinecek veriler yalnız bu cihazdadır.',[
     ['Vazgeç','gray',null],
-    ['Evet, sil','red',()=>{try{Object.keys(localStorage).forEach(k=>{if(/^hisar/i.test(k))localStorage.removeItem(k);});}catch(e){}
+    ['Evet, sil','red',()=>{try{Object.keys(localStorage).forEach(k=>{if(/^hisar/i.test(k))localStorage.removeItem(k);});}catch(e){}try{window.GrafikAyar&&GrafikAyar.ayarla('oto');}catch(e){}
       try{sessionStorage.clear();}catch(e){}
       S.__silindi=true;tost('Verilerin silindi. Oyun baştan açılıyor…');setTimeout(()=>location.reload(),900);}]]);
 }
@@ -1616,6 +1616,7 @@ function renderSettings(){
   satir('Ses','Savaş sesleri ve gece ambiyansı',S.sound?'Açık':'Kapalı',S.sound?'':'gray',()=>{S.sound=!S.sound;save();if(S.sound){unlockAudio();setTimeout(()=>SFX.click(),30);}else ambience(false);renderSettings();});
   if(window.SesAyar){const sa=(k,ad,acik)=>{const v=SesAyar[k]();satir(ad,acik,v?'Açık':'Kapalı',v?'':'gray',()=>{SesAyar.ayarla(k,!v);if(k==='efekt'&&!SesAyar.efekt())ambience(false);if(SesAyar[k]())setTimeout(()=>SFX.click(),30);renderSettings();});};
     sa('muzik','Müzik','Uzaktan mehter davulu; Spotify dinlerken kapat');sa('efekt','Ses efektleri','Kılıç, ok, top ve gece ambiyansı');}
+  if(window.GrafikAyar)satir('Grafik','Otomatik cihaza göre seçer; Düşük ışıltıyı azaltır, pil ve ısı için',GrafikAyar.deger(),'gray',()=>{GrafikAyar.dongu();renderSettings();});   // G152
   satir('Dil · Language','Şu an: '+(window.DIL?DIL.ad():'Türkçe'),'Değiştir','gray',()=>{if(window.DIL)DIL.degistir();});
   satir('Rehber ipuçları','Yeni bir şeyle ilk karşılaştığında kısa ipucu',d.kapali?'Kapalı':'Açık',d.kapali?'gray':'',()=>{const x=rhDurum();x.kapali=!x.kapali;rhKaydet(x);renderSettings();});
   satir('Nasıl Oynanır','Bütün ipuçları ve Divan\'ın talimatı','Aç','gray',()=>openHelp('settings'));
