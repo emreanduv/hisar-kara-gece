@@ -1,0 +1,67 @@
+{
+ "tema": {
+  "arka": "radial-gradient(ellipse at 50% 0%,#2f3f5e 0%,#151d31 55%,#070a12 100%)",
+  "baslik": "#f4ead2",
+  "metin": "#d7dde8",
+  "imza": "#9fadc4",
+  "cerceve": "#c9a25a",
+  "golge": "#04060c"
+ },
+ "gruplar": [
+  "store/screenshots-ios/*.png",
+  "store/screenshots-ios-63/*.png",
+  "store/screenshots/*.png"
+ ],
+ "basliklar": {
+  "savas": {
+   "tr": [
+    "Hisarı karanlığa karşı koru",
+    "Birliklerini seç, cepheye gönder"
+   ],
+   "en": [
+    "Defend Hisar against the dark",
+    "Pick your units, send them to the front"
+   ]
+  },
+  "ates-yagmuru": {
+   "tr": [
+    "Ateş Yağmuru ile dalgayı durdur",
+    "Doğru anda tek dokunuş"
+   ],
+   "en": [
+    "Hold the wave with Fire Rain",
+    "One tap at the right moment"
+   ]
+  },
+  "harita": {
+   "tr": [
+    "Köylerden dağ geçitlerine",
+    "Bölüm bölüm sefer haritası"
+   ],
+   "en": [
+    "From villages to mountain passes",
+    "A campaign map, level by level"
+   ]
+  },
+  "ordugah": {
+   "tr": [
+    "Ordugâhını geliştir",
+    "Erzak ambarı, surlar, talim meydanı"
+   ],
+   "en": [
+    "Upgrade your camp",
+    "Granary, walls, drill ground"
+   ]
+  },
+  "gelen-kutusu": {
+   "tr": [
+    "Komuta masası",
+    "Haberler, yeni birlikler ve hazine"
+   ],
+   "en": [
+    "The command table",
+    "News, new units and the treasury"
+   ]
+  }
+ }
+}
