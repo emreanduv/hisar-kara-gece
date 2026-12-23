@@ -1,0 +1,359 @@
+{
+ "kok": "../..",
+ "cikti": "store/tanitim/cikti-en",
+ "tema": {
+  "arka": "radial-gradient(ellipse at 50% 0%,#2f3f5e 0%,#151d31 55%,#070a12 100%)",
+  "baslik": "#f4ead2",
+  "metin": "#d7dde8",
+  "imza": "#9fadc4",
+  "cerceve": "#c9a25a",
+  "golge": "#04060c",
+  "baslikYazi": "Barlow Condensed",
+  "metinYazi": "Barlow Condensed",
+  "baslikKalin": 800
+ },
+ "yazi": [
+  [
+   "Barlow Condensed",
+   800,
+   "store/tanitim/yazi/barlow-condensed-latin-800-normal.woff2"
+  ],
+  [
+   "Barlow Condensed",
+   800,
+   "store/tanitim/yazi/barlow-condensed-latin-ext-800-normal.woff2"
+  ],
+  [
+   "Barlow Condensed",
+   600,
+   "store/tanitim/yazi/barlow-condensed-latin-500-normal.woff2"
+  ],
+  [
+   "Barlow Condensed",
+   600,
+   "store/tanitim/yazi/barlow-condensed-latin-ext-500-normal.woff2"
+  ]
+ ],
+ "kareler": [
+  {
+   "ad": "e00",
+   "tr": [
+    "Defend Hisar against the dark",
+    "Pick your units, send them to the front"
+   ],
+   "en": [
+    "Defend Hisar against the dark",
+    "Pick your units, send them to the front"
+   ],
+   "ham": {
+    "play-yatay": {
+     "en": "store/tanitim/ham-en/android-01-savas.png"
+    }
+   }
+  },
+  {
+   "ad": "e01",
+   "tr": [
+    "Hold the wave with Fire Rain",
+    "One tap at the right moment"
+   ],
+   "en": [
+    "Hold the wave with Fire Rain",
+    "One tap at the right moment"
+   ],
+   "ham": {
+    "play-yatay": {
+     "en": "store/tanitim/ham-en/android-02-ates-yagmuru.png"
+    }
+   }
+  },
+  {
+   "ad": "e02",
+   "tr": [
+    "From villages to mountain passes",
+    "A campaign map, level by level"
+   ],
+   "en": [
+    "From villages to mountain passes",
+    "A campaign map, level by level"
+   ],
+   "ham": {
+    "play-yatay": {
+     "en": "store/tanitim/ham-en/android-03-harita.png"
+    }
+   }
+  },
+  {
+   "ad": "e03",
+   "tr": [
+    "Upgrade your camp",
+    "Granary, walls, drill ground"
+   ],
+   "en": [
+    "Upgrade your camp",
+    "Granary, walls, drill ground"
+   ],
+   "ham": {
+    "play-yatay": {
+     "en": "store/tanitim/ham-en/android-04-ordugah.png"
+    }
+   }
+  },
+  {
+   "ad": "e04",
+   "tr": [
+    "The command table",
+    "News, new units and the treasury"
+   ],
+   "en": [
+    "The command table",
+    "News, new units and the treasury"
+   ],
+   "ham": {
+    "play-yatay": {
+     "en": "store/tanitim/ham-en/android-05-gelen-kutusu.png"
+    }
+   }
+  },
+  {
+   "ad": "e05",
+   "tr": [
+    "Defend Hisar against the dark",
+    "Pick your units, send them to the front"
+   ],
+   "en": [
+    "Defend Hisar against the dark",
+    "Pick your units, send them to the front"
+   ],
+   "ham": {
+    "ipad-13-yatay": {
+     "en": "store/tanitim/ham-en/ipad-01-savas.png"
+    }
+   }
+  },
+  {
+   "ad": "e06",
+   "tr": [
+    "Hold the wave with Fire Rain",
+    "One tap at the right moment"
+   ],
+   "en": [
+    "Hold the wave with Fire Rain",
+    "One tap at the right moment"
+   ],
+   "ham": {
+    "ipad-13-yatay": {
+     "en": "store/tanitim/ham-en/ipad-02-ates-yagmuru.png"
+    }
+   }
+  },
+  {
+   "ad": "e07",
+   "tr": [
+    "From villages to mountain passes",
+    "A campaign map, level by level"
+   ],
+   "en": [
+    "From villages to mountain passes",
+    "A campaign map, level by level"
+   ],
+   "ham": {
+    "ipad-13-yatay": {
+     "en": "store/tanitim/ham-en/ipad-03-harita.png"
+    }
+   }
+  },
+  {
+   "ad": "e08",
+   "tr": [
+    "Upgrade your camp",
+    "Granary, walls, drill ground"
+   ],
+   "en": [
+    "Upgrade your camp",
+    "Granary, walls, drill ground"
+   ],
+   "ham": {
+    "ipad-13-yatay": {
+     "en": "store/tanitim/ham-en/ipad-04-ordugah.png"
+    }
+   }
+  },
+  {
+   "ad": "e09",
+   "tr": [
+    "The command table",
+    "News, new units and the treasury"
+   ],
+   "en": [
+    "The command table",
+    "News, new units and the treasury"
+   ],
+   "ham": {
+    "ipad-13-yatay": {
+     "en": "store/tanitim/ham-en/ipad-05-gelen-kutusu.png"
+    }
+   }
+  },
+  {
+   "ad": "e10",
+   "tr": [
+    "Defend Hisar against the dark",
+    "Pick your units, send them to the front"
+   ],
+   "en": [
+    "Defend Hisar against the dark",
+    "Pick your units, send them to the front"
+   ],
+   "ham": {
+    "iphone-6.9-yatay": {
+     "en": "store/tanitim/ham-en/iphone-01-savas.png"
+    }
+   }
+  },
+  {
+   "ad": "e11",
+   "tr": [
+    "Hold the wave with Fire Rain",
+    "One tap at the right moment"
+   ],
+   "en": [
+    "Hold the wave with Fire Rain",
+    "One tap at the right moment"
+   ],
+   "ham": {
+    "iphone-6.9-yatay": {
+     "en": "store/tanitim/ham-en/iphone-02-ates-yagmuru.png"
+    }
+   }
+  },
+  {
+   "ad": "e12",
+   "tr": [
+    "From villages to mountain passes",
+    "A campaign map, level by level"
+   ],
+   "en": [
+    "From villages to mountain passes",
+    "A campaign map, level by level"
+   ],
+   "ham": {
+    "iphone-6.9-yatay": {
+     "en": "store/tanitim/ham-en/iphone-03-harita.png"
+    }
+   }
+  },
+  {
+   "ad": "e13",
+   "tr": [
+    "Upgrade your camp",
+    "Granary, walls, drill ground"
+   ],
+   "en": [
+    "Upgrade your camp",
+    "Granary, walls, drill ground"
+   ],
+   "ham": {
+    "iphone-6.9-yatay": {
+     "en": "store/tanitim/ham-en/iphone-04-ordugah.png"
+    }
+   }
+  },
+  {
+   "ad": "e14",
+   "tr": [
+    "The command table",
+    "News, new units and the treasury"
+   ],
+   "en": [
+    "The command table",
+    "News, new units and the treasury"
+   ],
+   "ham": {
+    "iphone-6.9-yatay": {
+     "en": "store/tanitim/ham-en/iphone-05-gelen-kutusu.png"
+    }
+   }
+  },
+  {
+   "ad": "e15",
+   "tr": [
+    "Defend Hisar against the dark",
+    "Pick your units, send them to the front"
+   ],
+   "en": [
+    "Defend Hisar against the dark",
+    "Pick your units, send them to the front"
+   ],
+   "ham": {
+    "iphone-6.9-yatay": {
+     "en": "store/tanitim/ham-en/iphone63-01-savas.png"
+    }
+   }
+  },
+  {
+   "ad": "e16",
+   "tr": [
+    "Hold the wave with Fire Rain",
+    "One tap at the right moment"
+   ],
+   "en": [
+    "Hold the wave with Fire Rain",
+    "One tap at the right moment"
+   ],
+   "ham": {
+    "iphone-6.9-yatay": {
+     "en": "store/tanitim/ham-en/iphone63-02-ates-yagmuru.png"
+    }
+   }
+  },
+  {
+   "ad": "e17",
+   "tr": [
+    "From villages to mountain passes",
+    "A campaign map, level by level"
+   ],
+   "en": [
+    "From villages to mountain passes",
+    "A campaign map, level by level"
+   ],
+   "ham": {
+    "iphone-6.9-yatay": {
+     "en": "store/tanitim/ham-en/iphone63-03-harita.png"
+    }
+   }
+  },
+  {
+   "ad": "e18",
+   "tr": [
+    "Upgrade your camp",
+    "Granary, walls, drill ground"
+   ],
+   "en": [
+    "Upgrade your camp",
+    "Granary, walls, drill ground"
+   ],
+   "ham": {
+    "iphone-6.9-yatay": {
+     "en": "store/tanitim/ham-en/iphone63-04-ordugah.png"
+    }
+   }
+  },
+  {
+   "ad": "e19",
+   "tr": [
+    "The command table",
+    "News, new units and the treasury"
+   ],
+   "en": [
+    "The command table",
+    "News, new units and the treasury"
+   ],
+   "ham": {
+    "iphone-6.9-yatay": {
+     "en": "store/tanitim/ham-en/iphone63-05-gelen-kutusu.png"
+    }
+   }
+  }
+ ]
+}
