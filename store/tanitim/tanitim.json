@@ -1,0 +1,359 @@
+{
+ "kok": "../..",
+ "cikti": "store/tanitim/cikti",
+ "tema": {
+  "arka": "radial-gradient(ellipse at 50% 0%,#2f3f5e 0%,#151d31 55%,#070a12 100%)",
+  "baslik": "#f4ead2",
+  "metin": "#d7dde8",
+  "imza": "#9fadc4",
+  "cerceve": "#c9a25a",
+  "golge": "#04060c",
+  "baslikYazi": "Barlow Condensed",
+  "metinYazi": "Barlow Condensed",
+  "baslikKalin": 800
+ },
+ "yazi": [
+  [
+   "Barlow Condensed",
+   800,
+   "store/tanitim/yazi/barlow-condensed-latin-800-normal.woff2"
+  ],
+  [
+   "Barlow Condensed",
+   800,
+   "store/tanitim/yazi/barlow-condensed-latin-ext-800-normal.woff2"
+  ],
+  [
+   "Barlow Condensed",
+   600,
+   "store/tanitim/yazi/barlow-condensed-latin-500-normal.woff2"
+  ],
+  [
+   "Barlow Condensed",
+   600,
+   "store/tanitim/yazi/barlow-condensed-latin-ext-500-normal.woff2"
+  ]
+ ],
+ "kareler": [
+  {
+   "ad": "k00",
+   "tr": [
+    "Hisarı karanlığa karşı koru",
+    "Birliklerini seç, cepheye gönder"
+   ],
+   "en": [
+    "Hisarı karanlığa karşı koru",
+    "Birliklerini seç, cepheye gönder"
+   ],
+   "ham": {
+    "ipad-13-yatay": {
+     "tr": "store/tanitim/ham/store__screenshots-ios__ipad-01-savas.png"
+    }
+   }
+  },
+  {
+   "ad": "k01",
+   "tr": [
+    "Ateş Yağmuru ile dalgayı durdur",
+    "Doğru anda tek dokunuş"
+   ],
+   "en": [
+    "Ateş Yağmuru ile dalgayı durdur",
+    "Doğru anda tek dokunuş"
+   ],
+   "ham": {
+    "ipad-13-yatay": {
+     "tr": "store/tanitim/ham/store__screenshots-ios__ipad-02-ates-yagmuru.png"
+    }
+   }
+  },
+  {
+   "ad": "k02",
+   "tr": [
+    "Köylerden dağ geçitlerine",
+    "Bölüm bölüm sefer haritası"
+   ],
+   "en": [
+    "Köylerden dağ geçitlerine",
+    "Bölüm bölüm sefer haritası"
+   ],
+   "ham": {
+    "ipad-13-yatay": {
+     "tr": "store/tanitim/ham/store__screenshots-ios__ipad-03-harita.png"
+    }
+   }
+  },
+  {
+   "ad": "k03",
+   "tr": [
+    "Ordugâhını geliştir",
+    "Erzak ambarı, surlar, talim meydanı"
+   ],
+   "en": [
+    "Ordugâhını geliştir",
+    "Erzak ambarı, surlar, talim meydanı"
+   ],
+   "ham": {
+    "ipad-13-yatay": {
+     "tr": "store/tanitim/ham/store__screenshots-ios__ipad-04-ordugah.png"
+    }
+   }
+  },
+  {
+   "ad": "k04",
+   "tr": [
+    "Komuta masası",
+    "Haberler, yeni birlikler ve hazine"
+   ],
+   "en": [
+    "Komuta masası",
+    "Haberler, yeni birlikler ve hazine"
+   ],
+   "ham": {
+    "ipad-13-yatay": {
+     "tr": "store/tanitim/ham/store__screenshots-ios__ipad-05-gelen-kutusu.png"
+    }
+   }
+  },
+  {
+   "ad": "k05",
+   "tr": [
+    "Hisarı karanlığa karşı koru",
+    "Birliklerini seç, cepheye gönder"
+   ],
+   "en": [
+    "Hisarı karanlığa karşı koru",
+    "Birliklerini seç, cepheye gönder"
+   ],
+   "ham": {
+    "iphone-6.9-yatay": {
+     "tr": "store/tanitim/ham/store__screenshots-ios__iphone-01-savas.png"
+    }
+   }
+  },
+  {
+   "ad": "k06",
+   "tr": [
+    "Ateş Yağmuru ile dalgayı durdur",
+    "Doğru anda tek dokunuş"
+   ],
+   "en": [
+    "Ateş Yağmuru ile dalgayı durdur",
+    "Doğru anda tek dokunuş"
+   ],
+   "ham": {
+    "iphone-6.9-yatay": {
+     "tr": "store/tanitim/ham/store__screenshots-ios__iphone-02-ates-yagmuru.png"
+    }
+   }
+  },
+  {
+   "ad": "k07",
+   "tr": [
+    "Köylerden dağ geçitlerine",
+    "Bölüm bölüm sefer haritası"
+   ],
+   "en": [
+    "Köylerden dağ geçitlerine",
+    "Bölüm bölüm sefer haritası"
+   ],
+   "ham": {
+    "iphone-6.9-yatay": {
+     "tr": "store/tanitim/ham/store__screenshots-ios__iphone-03-harita.png"
+    }
+   }
+  },
+  {
+   "ad": "k08",
+   "tr": [
+    "Ordugâhını geliştir",
+    "Erzak ambarı, surlar, talim meydanı"
+   ],
+   "en": [
+    "Ordugâhını geliştir",
+    "Erzak ambarı, surlar, talim meydanı"
+   ],
+   "ham": {
+    "iphone-6.9-yatay": {
+     "tr": "store/tanitim/ham/store__screenshots-ios__iphone-04-ordugah.png"
+    }
+   }
+  },
+  {
+   "ad": "k09",
+   "tr": [
+    "Komuta masası",
+    "Haberler, yeni birlikler ve hazine"
+   ],
+   "en": [
+    "Komuta masası",
+    "Haberler, yeni birlikler ve hazine"
+   ],
+   "ham": {
+    "iphone-6.9-yatay": {
+     "tr": "store/tanitim/ham/store__screenshots-ios__iphone-05-gelen-kutusu.png"
+    }
+   }
+  },
+  {
+   "ad": "k10",
+   "tr": [
+    "Hisarı karanlığa karşı koru",
+    "Birliklerini seç, cepheye gönder"
+   ],
+   "en": [
+    "Hisarı karanlığa karşı koru",
+    "Birliklerini seç, cepheye gönder"
+   ],
+   "ham": {
+    "iphone-6.9-yatay": {
+     "tr": "store/tanitim/ham/store__screenshots-ios-63__iphone63-01-savas.png"
+    }
+   }
+  },
+  {
+   "ad": "k11",
+   "tr": [
+    "Ateş Yağmuru ile dalgayı durdur",
+    "Doğru anda tek dokunuş"
+   ],
+   "en": [
+    "Ateş Yağmuru ile dalgayı durdur",
+    "Doğru anda tek dokunuş"
+   ],
+   "ham": {
+    "iphone-6.9-yatay": {
+     "tr": "store/tanitim/ham/store__screenshots-ios-63__iphone63-02-ates-yagmuru.png"
+    }
+   }
+  },
+  {
+   "ad": "k12",
+   "tr": [
+    "Köylerden dağ geçitlerine",
+    "Bölüm bölüm sefer haritası"
+   ],
+   "en": [
+    "Köylerden dağ geçitlerine",
+    "Bölüm bölüm sefer haritası"
+   ],
+   "ham": {
+    "iphone-6.9-yatay": {
+     "tr": "store/tanitim/ham/store__screenshots-ios-63__iphone63-03-harita.png"
+    }
+   }
+  },
+  {
+   "ad": "k13",
+   "tr": [
+    "Ordugâhını geliştir",
+    "Erzak ambarı, surlar, talim meydanı"
+   ],
+   "en": [
+    "Ordugâhını geliştir",
+    "Erzak ambarı, surlar, talim meydanı"
+   ],
+   "ham": {
+    "iphone-6.9-yatay": {
+     "tr": "store/tanitim/ham/store__screenshots-ios-63__iphone63-04-ordugah.png"
+    }
+   }
+  },
+  {
+   "ad": "k14",
+   "tr": [
+    "Komuta masası",
+    "Haberler, yeni birlikler ve hazine"
+   ],
+   "en": [
+    "Komuta masası",
+    "Haberler, yeni birlikler ve hazine"
+   ],
+   "ham": {
+    "iphone-6.9-yatay": {
+     "tr": "store/tanitim/ham/store__screenshots-ios-63__iphone63-05-gelen-kutusu.png"
+    }
+   }
+  },
+  {
+   "ad": "k15",
+   "tr": [
+    "Hisarı karanlığa karşı koru",
+    "Birliklerini seç, cepheye gönder"
+   ],
+   "en": [
+    "Hisarı karanlığa karşı koru",
+    "Birliklerini seç, cepheye gönder"
+   ],
+   "ham": {
+    "play-yatay": {
+     "tr": "store/tanitim/ham/store__screenshots__01-savas.png"
+    }
+   }
+  },
+  {
+   "ad": "k16",
+   "tr": [
+    "Ateş Yağmuru ile dalgayı durdur",
+    "Doğru anda tek dokunuş"
+   ],
+   "en": [
+    "Ateş Yağmuru ile dalgayı durdur",
+    "Doğru anda tek dokunuş"
+   ],
+   "ham": {
+    "play-yatay": {
+     "tr": "store/tanitim/ham/store__screenshots__02-ates-yagmuru.png"
+    }
+   }
+  },
+  {
+   "ad": "k17",
+   "tr": [
+    "Köylerden dağ geçitlerine",
+    "Bölüm bölüm sefer haritası"
+   ],
+   "en": [
+    "Köylerden dağ geçitlerine",
+    "Bölüm bölüm sefer haritası"
+   ],
+   "ham": {
+    "play-yatay": {
+     "tr": "store/tanitim/ham/store__screenshots__03-harita.png"
+    }
+   }
+  },
+  {
+   "ad": "k18",
+   "tr": [
+    "Ordugâhını geliştir",
+    "Erzak ambarı, surlar, talim meydanı"
+   ],
+   "en": [
+    "Ordugâhını geliştir",
+    "Erzak ambarı, surlar, talim meydanı"
+   ],
+   "ham": {
+    "play-yatay": {
+     "tr": "store/tanitim/ham/store__screenshots__04-ordugah.png"
+    }
+   }
+  },
+  {
+   "ad": "k19",
+   "tr": [
+    "Komuta masası",
+    "Haberler, yeni birlikler ve hazine"
+   ],
+   "en": [
+    "Komuta masası",
+    "Haberler, yeni birlikler ve hazine"
+   ],
+   "ham": {
+    "play-yatay": {
+     "tr": "store/tanitim/ham/store__screenshots__05-gelen-kutusu.png"
+    }
+   }
+  }
+ ]
+}
