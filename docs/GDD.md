@@ -13,7 +13,7 @@ Kara Gece çöktü; Kara Kule'den inen Anadolu efsanesi yaratıklarına karşı 
 | Audience | Her yaş, gündelik oyuncu; Türkçe + İngilizce |
 | Platforms and input | iOS, Android, (Steam, Quest uygun olanlarda) · Dokunmatik; WASD/oklar |
 | Session | Bölüm 1–3 dk; 1923 bölüm + Sonsuz Dalga |
-| Engine | Web (tuval) + Capacitor, VR; ayrıca `unity/` ve `unreal/` iskeleti (G115) |
+| Engine | Web (tuval) + Capacitor, VR |
 | Scope | Yayında / yayına hazırlanıyor; 1,99 $ (ücretsiz indirme + oyun içinde Tam Sürüm) |
 | References | Yandan kale savunması oyunları |
 
