@@ -158,9 +158,11 @@ TUVAL = r"""(() => {
     }
     return say ? kotu : null;
   }
+  let topla = null; window.__yazilar = is => { topla = []; is ? is() : __kare(1); const l = topla; topla = null; return l };   // yalnız yazıları verir (ingilizce.py)
   P.fillText = function (s, x, y, en) {
+    if (topla) topla.push(String(s).trim());
     const c = this, yap = () => en === undefined ? F.call(c, s, x, y) : F.call(c, s, x, y, en);
-    if (!O || !String(s).trim()) return yap();
+    if (!O || !String(s).replace(/\p{Emoji_Presentation}/gu, '').trim()) return yap();
     const m = c.getTransform(), o = c.measureText(s), sahne = c.canvas.isConnected, olcek = sahne ? c.canvas.getBoundingClientRect().width / c.canvas.width : 1;
     const boy = parseFloat(c.font.match(/([\d.]+)px/)[1]) * Math.hypot(m.a, m.b), px = boy * olcek, kalin = /bold/.test(c.font) || parseInt(c.font) >= 700;
     const r = Math.max(2, Math.round(Math.min(boy * .15, 3 / olcek))), k = [[x - o.actualBoundingBoxLeft, y - o.actualBoundingBoxAscent], [x + o.actualBoundingBoxRight, y + o.actualBoundingBoxDescent]].map(p => [m.a * p[0] + m.c * p[1] + m.e, m.b * p[0] + m.d * p[1] + m.f]);
@@ -168,12 +170,14 @@ TUVAL = r"""(() => {
     if (w < 4 || h < 4) return yap();
     const b = { yazi: String(s), renk: String(c.fillStyle), px, sahne, esik: px >= 24 || (kalin && px >= 18.66) ? 3 : 4.5, soluk: c.globalAlpha < .97, tasma: k[0][0] < -1 || k[1][0] > c.canvas.width + 1, tuval: c, X, Y, w, h, r };
     const mt = tuval(w, h); mt.setTransform(m.a, m.b, m.c, m.d, m.e - X, m.f - Y); mt.font = c.font; mt.textAlign = c.textAlign; mt.textBaseline = c.textBaseline; mt.fillStyle = '#fff'; F.call(mt, s, x, y);
+    const im = /^\p{Emoji_Presentation}\s*/u.exec(s); if (im) mt.clearRect(x - o.actualBoundingBoxLeft - 2, y - 99, c.measureText(im[0]).width + 2, 199);   // baştaki renkli emoji sayılmaz
     b.maske = mt.getImageData(0, 0, w, h).data; yap(); O.push(b);
   };
   // Bir kare çizer (ya da verilen işi yapar), sonra her yazının SON halindeki gerçek noktalarını ölçer
   window.__olcKare = is => {
     O = []; is ? is() : __kare(1); const l = O; O = null;
-    return l.map(b => { const d = b.tuval.getImageData(b.X, b.Y, b.w, b.h).data, dilim = Math.max(8, Math.round(b.px)); const o = enKotu(d, d, b.maske, b.w, b.h, b.r, dilim) ?? enKotu(d, d, b.maske, b.w, b.h, b.r, dilim, 100);
+    return l.map(b => { const d = b.tuval.getImageData(b.X, b.Y, b.w, b.h).data; if (!b.sahne) for (let i = 0; i < d.length; i += 4) for (let k = 0; k < 3; k++) d[i + k] += (255 - d[i + k]) * (1 - d[i + 3] / 255);   // saydam panel dokusunun ardında en kötüsü (beyaz) varsayılır
+      const dilim = Math.max(8, Math.round(b.px)); const o = enKotu(d, d, b.maske, b.w, b.h, b.r, dilim) ?? enKotu(d, d, b.maske, b.w, b.h, b.r, dilim, 100);
       return { yazi: b.yazi, renk: b.renk, px: +b.px.toFixed(1), sahne: b.sahne, esik: b.esik, soluk: b.soluk, tasma: b.tasma, oran: o === null ? null : +o.toFixed(2), yer: enKotu.yer } });
   };
 })();"""
@@ -236,11 +240,12 @@ class Olcum:
             if x["tasma"]: self.bulgu(ekran, x["yazi"], zemin="yazı sahnenin dışına taşıyor", sinif="sahne")
 
 
-def sayfa(o, b, kayit=ORTA, kabuk=False, dil=True, sorgu=""):
+def sayfa(o, b, kayit=ORTA, kabuk=False, dil=True, sorgu="", ek=""):
     ctx = b.new_context(viewport={"width": o.boy[0], "height": o.boy[1]}, device_scale_factor=SIKLIK, locale="tr-TR" if o.dil == "tr" else "en-GB")
     ctx.route("**/*", lambda r: r.continue_() if r.request.url.startswith((ADRES, "data:", "blob:")) else r.abort())
     ctx.add_init_script(TUVAL); ctx.add_init_script(KAYIT % kayit)
     if kabuk: ctx.add_init_script(KABUK)
+    if ek: ctx.add_init_script(ek)
     if dil: ctx.add_init_script(f"localStorage.setItem('mranduv.dil', '{o.dil}')")
     pg = ctx.new_page(); pg.on("pageerror", lambda e: o.bulgu("sayfa hatası", str(e)[:200]))
     pg.goto(ADRES + "/index.html" + sorgu); pg.wait_for_timeout(300)
@@ -256,7 +261,10 @@ def ortak_pencereler(o, pg, js, on):
 
 
 def dik(o, b):
-    ctx, pg, js = sayfa(o, b, dil=False); o.olc(pg, "dil sorusu, dik", 4, "#dilSoru", "#dilSoru"); pg.locator(f"#dilSoru [data-k={o.dil}]").click()
+    ctx, pg, js = sayfa(o, b, dil=False); o.olc(pg, "dil sorusu, dik", 4, "#dilSoru", "#dilSoru")
+    c = [(js(f"document.querySelector('#rotate').style.visibility = '{v}'"), pg.screenshot())[1] for v in ("", "hidden", "")]   # sorunun ardından "yan çevir" yazısı seçiliyor mu
+    if c[0] != c[1]: o.bulgu("dil sorusu, dik", "arkadaki yazı görünüyor", zemin="#rotate")
+    pg.locator(f"#dilSoru [data-k={o.dil}]").click()
     o.olc(pg, "telefonunu yan çevir", 1, "#rotate", "#rotate"); ortak_pencereler(o, pg, js, "dik: "); ctx.close()
 
 
@@ -278,7 +286,7 @@ def menuler(o, b):
     js("S.unlocked = 6; openPrep(4)"); m("Sefer Hazırlığı, kilitli birlikler", 35, "#prPows .lock", "#ovPrep"); js("S.unlocked = 75; openPrep(74, true)"); m("Sefer Hazırlığı, Sonsuz Dalga", 35, "#ovPrep.on", "#ovPrep")
     js("document.getElementById('ovPrep').classList.remove('on'); show('camp')"); m("Ordugâh", 60, "#scrCamp .btn.dis", "#scrCamp"); js("show('help')"); m("Nasıl Oynanır", 60, "#scrHelp", "#scrHelp")
     js("show('settings')"); m("Ayarlar", 40, "#ayarT .btn", "#scrSettings"); js("SesAyar.ayarla('muzik', false); S.sound = true; const d = rhDurum(); d.kapali = false; rhKaydet(d); renderSettings()"); m("Ayarlar, öbür seçenekler", 40, "#ayarT .btn", "#scrSettings")
-    js("verileriSil()"); m("silme sorusu", 4, "#ovAsk.on", "#ovAsk"); js("document.getElementById('ovAsk').classList.remove('on'); tost('Rehber baştan gösterilecek.')"); m("bildirim", 1, "#tost.on", "#tost"); ortak_pencereler(o, pg, js, "web: "); ctx.close()
+    js("verileriSil()"); m("silme sorusu", 4, "#ovAsk.on", "#ovAsk"); js("document.getElementById('ovAsk').classList.remove('on'); tost('Rehber baştan gösterilecek.'); clearTimeout(tostT)"); m("bildirim", 1, "#tost.on", "#tost"); ortak_pencereler(o, pg, js, "web: "); ctx.close()
 
     ctx, pg, js = sayfa(o, b, USTA); js("show('menu')"); m("usta: ana menü", 30, "#scrMenu", "#scrMenu"); js("show('camp')"); m("usta: Ordugâh", 60, "#ranks .on", "#scrCamp"); js("curReg = null; show('levels')"); m("usta: Sefer Haritası", 60, "#rNext.dis", "#scrLevels"); ctx.close()
 
@@ -303,6 +311,29 @@ def savas_sayfasi(o, b):   # göstergeler, düğmeler, mola, sonuç
     js("startEndless(); B.wave = 9; endGame(false); __kare(80)"); m("Sonsuz Dalga sonucu, rekor", 10, "#ovRes.on", "#ovRes")
     js("rhKaydet({ gor: {}, kapali: false }); startLevel(9); __kare(3)")
     for k in range(3): m(f"rehber kartı, savaş {k + 1}", 4, "#rhKart.on", "#rhKart"); js("rhTamam()")
+    ctx.close()
+
+
+# VR: menüdeki VR düğmeleri (gözlük varmış gibi) ve maketin panelleri (?masa=vr önizlemesi). Panel dokusunun noktası, gözlükte aşağı yukarı ekran noktasıdır.
+GOZLUK = "Object.defineProperty(navigator, 'xr', { value: { isSessionSupported: async () => true, requestSession: async () => { throw new Error('deneme') }, addEventListener() {} } })"
+SONUC = "() => HISAR.onResult({ win: %s, endless: %s, wave: 9, best: 41, rec: %s, stars: %d, last: %s, rk: %s, kills: 28, gold: 581, bonus: 199, hazine: 98844, i: %d, ad: LEVELS[%d].ad })"
+def masa(o, b):
+    ctx, pg, js = sayfa(o, b, ek=GOZLUK); pg.wait_for_function("document.body.classList.contains('xr-ok')", timeout=120000); m = lambda ad, n, sart, kok=None: o.olc(pg, ad, n, sart, kok)
+    js("show('menu')"); m("VR: ana menü", 20, "#bVR", "#scrMenu"); js("show('levels'); openLv(9)"); m("VR: bölüm kartı", 6, "#lvVR", "#ovLv"); js("openPrep(74)"); m("VR: Sefer Hazırlığı", 35, "#prVR", "#ovPrep"); ctx.close()
+    ctx, pg, js = sayfa(o, b, ek=GOZLUK, sorgu="?quest=1"); pg.wait_for_selector("#questGate"); m = lambda ad, n, sart, kok=None: o.olc(pg, ad, n, sart, kok); m("VR: Masaya Otur", 3, "#questGate", "#questGate"); ctx.close()
+    ctx, pg, js = sayfa(o, b, sorgu="?masa=vr&b=75"); pg.wait_for_function("window.HISAR_VR && HISAR_VR.mapPanel", timeout=120000); t = lambda ad, is_: o.tuval(pg, "VR paneli: " + ad, is_); hud = lambda ad: t(ad, "() => HISAR_VR.drawHud(true)")
+    js("B.banner = null; __kare(2)"); t("ilk kare", "() => { B.pBase.hp -= 1; B.eBase.hp -= 1; banner('Düşman dalgası!', 1.6, '#ff8a6a'); B.texts.push({ x: 300, y: 200, txt: '+42', col: '#f5d36b', life: 1 }); __kare(1) }")
+    js("B.food = 5"); hud("erzak yok"); js("B.food = 999; B.slots = [0, 1, 9, 10, 11, 4]; B.cds = B.cds.map((x, k) => UNITS[B.slots[k]].cd)"); hud("kartlar beklemede")
+    for d in (0, 25, 45, 70, 100):
+        for k in (0, 2, 4): js(f"B.pw = [POWERS[{k}].id, POWERS[{k + 1}].id]; B.mana = pwCost(B.pw[0]) * {d / 100}; B.cds = B.cds.map((x, k) => UNITS[B.slots[k]].cd * {1 - d / 100})"); hud(f"ocak %{d}")
+    js("S.unlocked = 6; startLevel(LEVELS.findIndex(L => L.mod === 'yaya')); B.slots = [0, 3, 4, 9, 10, 11]"); hud("kilitli ve bu bölümde olmayan birlik"); js("S.unlocked = 75")
+    for k in range(3): t("mola", "() => HISAR_VR.setVrPause(true)"); js("HISAR_VR.cycleView()")
+    for ad, x in (("zafer", ("true", "false", "false", 2, "false", "null", 9, 9)), ("son zafer, rütbe", ("true", "false", "false", 1, "true", "RANKS[0]", 1922, 1922)), ("yenilgi", ("false", "false", "false", 0, "false", "null", 9, 9)), ("Sonsuz Dalga, rekor", ("false", "true", "true", 0, "false", "null", 9, 9)), ("Sonsuz Dalga", ("false", "true", "false", 0, "false", "null", 9, 9))): t(ad, SONUC % x)
+    for i in (0, 9, 50, 53, 73, 74): t(f"harita, bölüm {i + 1}", f"() => HISAR_VR.openMap({i})")
+    for g in (2600, 0): js(f"S.gold = {g}; HISAR_VR.mapPanel.btns.find(b => b.id === 'tabcamp').fn()"); t("Ordugâh", "() => HISAR_VR.drawMap()"); js("HISAR_VR.openMap(74)")
+    if os.environ.get("KARE"):
+        for ad, is_ in (("harita", "HISAR_VR.openMap(9)"), ("kamp", "HISAR_VR.mapPanel.btns.find(b => b.id === 'tabcamp').fn(); HISAR_VR.drawMap()"), ("sonuc", "(" + SONUC % ("true", "false", "false", 2, "false", "RANKS[0]", 9, 9) + ")()"), ("mola", "HISAR_VR.setVrPause(true)"), ("hud", "startLevel(74); B.food = 100; B.mana = 35; B.cds[1] = 2; HISAR_VR.drawHud(true)")):
+            js(is_); v = pg.evaluate("p => HISAR_VR[p].c.toDataURL()", {"harita": "mapPanel", "kamp": "mapPanel", "sonuc": "resPanel", "mola": "pausePanel", "hud": "hudPanel"}[ad]); open(os.path.join(os.environ["KARE"], f"{o.dil}-vr-{ad}.png"), "wb").write(base64.b64decode(v.split(",")[1]))
     ctx.close()
 
 
@@ -335,12 +366,24 @@ def savas_sahnesi(o, b, grafik):
     ctx.close()
 
 
+def tarayici(p):
+    yol = os.environ.get("CHROMIUM", "/opt/pw-browsers/chromium"); return p.chromium.launch(**({"executable_path": yol} if os.path.isfile(yol) else {}))
+
+
+def sunucu():
+    global ADRES
+    class Sessiz(SimpleHTTPRequestHandler):
+        def log_message(self, *a): pass
+    srv = ThreadingHTTPServer(("127.0.0.1", 0), partial(Sessiz, directory=WWW)); threading.Thread(target=srv.serve_forever, daemon=True).start()
+    ADRES = f"http://127.0.0.1:{srv.server_port}"
+
+
 def kos(is_):
     o = Olcum(*is_)
     with sync_playwright() as p:
-        yol = os.environ.get("CHROMIUM", "/opt/pw-browsers/chromium"); b = p.chromium.launch(**({"executable_path": yol} if os.path.isfile(yol) else {}))
+        b = tarayici(p)
         if o.boy[0] < o.boy[1] and o.boy[0] <= 900: dik(o, b)
-        else: menuler(o, b); savas_sayfasi(o, b); savas_sahnesi(o, b, "yuksek"); savas_sahnesi(o, b, "dusuk")
+        else: menuler(o, b); savas_sayfasi(o, b); savas_sahnesi(o, b, "yuksek"); savas_sahnesi(o, b, "dusuk"); masa(o, b)
         b.close()
     for e, y in sorted(set(o.olculemeyen)): o.bulgu(e, y, zemin="başka öğenin altında, görünmüyor")
     for y, e in o.solukta.items():
@@ -349,11 +392,7 @@ def kos(is_):
 
 
 if __name__ == "__main__":
-    class Sessiz(SimpleHTTPRequestHandler):
-        def log_message(self, *a): pass
-    srv = ThreadingHTTPServer(("127.0.0.1", 0), partial(Sessiz, directory=WWW)); threading.Thread(target=srv.serve_forever, daemon=True).start()
-    ADRES = f"http://127.0.0.1:{srv.server_port}"
-    toplam, gorulen = 0, set()
+    sunucu(); toplam, gorulen = 0, set()
     with ThreadPoolExecutor(2) as h:
         for o in h.map(kos, [(d, boy) for boy in BOYLAR for d in DILLER]):
             toplam += len(o.sorun); print(f"== {o.ad}: {len(o.say)} ekranda {sum(o.say.values())} yazı ölçüldü, {len(o.sorun)} bulgu")

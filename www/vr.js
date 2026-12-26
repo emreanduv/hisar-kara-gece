@@ -21,6 +21,17 @@ function canvas(w, h) { const c = document.createElement('canvas'); c.width = w;
 function texOf(c) { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }
 function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
 const FONT = 'Tahoma,Verdana,"Segoe UI",sans-serif';
+/* Panel renkleri sayfanın CSS değişkenlerinden (index.html :root) gelir: düzeltme iki yerde birden geçerli olur (G154) */
+const _stil = getComputedStyle(document.documentElement), css = ad => _stil.getPropertyValue('--' + ad).trim();
+const RENK = { krem: css('cream'), yazi: css('ink'), ikinci: css('muted'), yesil: css('green'), vurgu: css('accent'), cizgi: css('line'), soluk: css('soluk'), solukYazi: css('soluk-yazi'),
+  yildiz: css('yildiz'), yildizBos: css('yildiz-bos'), yildizZemin: css('yildiz-zemin'), yildizKoyu: css('yildiz-koyu'),
+  dugme: [css('dugme1'), css('dugme2')], gri: [css('gri1'), css('gri2')], kirmiziDugme: [css('kirmizi1'), css('kirmizi2')], pasif: [css('soluk'), css('soluk')] };
+/* Yazı yerine sığmıyorsa (uzun İngilizce karşılık) küçülür */
+function sigdir(c, txt, max, boy) { c.font = 'bold ' + boy + 'px ' + FONT; const w = c.measureText(txt).width; if (w > max) c.font = 'bold ' + (boy * max / w).toFixed(1) + 'px ' + FONT; }
+/* Renkli düğme: dolgu ve üstündeki yazı birlikte */
+function dugme(c, label, x, y, w, h, renk, boy) { rr(c, x, y, w, h, 12); const g = c.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, renk[0]); g.addColorStop(1, renk[1]); c.fillStyle = g; c.fill(); c.fillStyle = renk === RENK.pasif ? RENK.solukYazi : '#fff'; c.textAlign = 'center'; sigdir(c, label, w - 12, boy); c.fillText(label, x + w / 2, y + h / 2 + boy * 0.36); }
+/* Yıldızlar sayfadaki gibi koyu şeritte */
+function yildizlar(c, x, y, aralik, boy, n) { rr(c, x, y - boy, aralik * 3 + 12, boy * 1.28, 16); c.fillStyle = RENK.yildizZemin; c.fill(); c.font = boy + 'px ' + FONT; c.textAlign = 'center'; for (let k = 0; k < 3; k++) { c.fillStyle = k < n ? RENK.yildiz : RENK.yildizBos; c.fillText(k < n ? '★' : '☆', x + 6 + aralik * (k + 0.5), y); } }
 
 /* ---------------- sahne ---------------- */
 let renderer, scene, camera, board, ui, session = null, mode = 'vr', placed = false;
@@ -154,8 +165,8 @@ function drawBar(b, base) {
   rr(c, 2, 22, 252, 22, 6); c.fillStyle = 'rgba(0,0,0,.75)'; c.fill();
   c.fillStyle = '#3a1a1a'; c.fillRect(8, 27, 240, 12);
   c.fillStyle = base.hitT > 0 ? '#fff' : b.col; c.fillRect(8, 27, 240 * Math.max(0, base.hp / base.max), 12);
-  c.font = 'bold 18px ' + FONT; c.textAlign = 'center'; c.fillStyle = '#f2ecd6'; c.strokeStyle = 'rgba(0,0,0,.8)'; c.lineWidth = 4;
-  const txt = v + ' / ' + base.max; c.strokeText(txt, 128, 18); c.fillText(txt, 128, 18); b.t.needsUpdate = true;
+  c.font = 'bold 18px ' + FONT; c.textAlign = 'center'; c.fillStyle = RENK.krem; c.strokeStyle = '#0d120e'; c.lineWidth = 9; c.lineJoin = 'round';
+  const txt = v + ' / ' + base.max; c.strokeText(txt, 128, 19); c.fillText(txt, 128, 19); b.t.needsUpdate = true;
 }
 
 /* Bölge görünümü: zemin dokusu, arka fon, süsler, hava */
@@ -323,7 +334,7 @@ function buildPanels() {
 const ICONS = {};
 function unitIcon(U) {
   if (ICONS[U.id]) return ICONS[U.id];
-  const c = canvas(120, 100), x = c.getContext('2d'); x.translate(U.mounted ? 52 : 58, 94); x.scale(1.45, 1.45);
+  const c = canvas(120, 126), x = c.getContext('2d'); x.translate(U.mounted ? 52 : 58, 120); x.scale(1.45, 1.45);
   if (U.mounted) { H.drawHorse(x, 0, H.LOOK[U.id].horse, false); x.translate(-2, -23); }
   H.drawFig(x, H.LOOK[U.id], 0, 0, false);
   return (ICONS[U.id] = c);
@@ -336,9 +347,9 @@ function drawHud(force) {
   const P = hudPanel, c = P.c.getContext('2d'); P.btns = [];
   c.clearRect(0, 0, P.w, P.h);
   rr(c, 4, 4, P.w - 8, P.h - 8, 22); const g = c.createLinearGradient(0, 0, 0, P.h); g.addColorStop(0, '#3a5240'); g.addColorStop(1, '#1a2a1c'); c.fillStyle = g; c.fill();
-  c.strokeStyle = '#c8a23a'; c.lineWidth = 5; c.stroke();
+  c.strokeStyle = RENK.vurgu; c.lineWidth = 5; c.stroke();
   const btn = (id, x, y, w, h, fn) => { P.btns.push({ id, x, y, w, h, fn }); };
-  const card = (x, y, w, h, on, glow) => { rr(c, x, y, w, h, 12); c.fillStyle = on ? '#f2ecd6' : '#8a8570'; c.fill(); c.strokeStyle = glow ? '#ffb347' : '#8a7f5c'; c.lineWidth = glow ? 6 : 3; c.stroke(); };
+  const card = (x, y, w, h, on, glow) => { rr(c, x, y, w, h, 12); c.fillStyle = on ? RENK.krem : RENK.soluk; c.fill(); c.strokeStyle = glow ? '#ffb347' : '#8a7f5c'; c.lineWidth = glow ? 6 : 3; c.stroke(); };
   // Alp Er ◀︎ ▶︎
   for (const [d, x] of [[-1, 22], [1, 132]]) {
     card(x, 30, 98, 176, true, B.heroIn === d);
@@ -347,19 +358,20 @@ function drawHud(force) {
     btn('hero' + d, x, 30, 98, 176, null);
   }
   // erzak
-  c.textAlign = 'center'; c.fillStyle = '#f2ecd6'; c.font = '18px ' + FONT; c.fillText('ERZAK', 296, 70);
-  c.fillStyle = '#f5d36b'; c.font = 'bold 56px ' + FONT; c.fillText(Math.floor(B.food), 296, 132);
-  c.fillStyle = '#f2ecd6'; c.font = '18px ' + FONT; c.fillText('+' + (B.foodRate * (B.moral || 1)).toFixed(1) + '/sn', 296, 166);
+  c.textAlign = 'center'; c.fillStyle = RENK.krem; c.font = '18px ' + FONT; c.fillText('ERZAK', 296, 70);
+  c.fillStyle = RENK.yildiz; c.font = 'bold 56px ' + FONT; c.fillText(Math.floor(B.food), 296, 132);
+  c.fillStyle = RENK.krem; c.font = '18px ' + FONT; c.fillText('+' + (B.foodRate * (B.moral || 1)).toFixed(1) + '/sn', 296, 166);
   // birlik kartları
   B.slots.forEach((ui, k) => {
     const U = H.UNITS[ui], x = 366 + k * 128, un = H.unitUnlocked(U), ban = H.unitBanned(U), poor = B.food < U.cost;
     card(x, 30, 118, 176, un && !ban);
-    c.save(); if (!un || ban) c.globalAlpha = 0.4; c.drawImage(unitIcon(U), x - 1, 52); c.restore();
-    c.fillStyle = '#1d2a1f'; c.font = 'bold ' + (U.ad.length > 10 ? 15 : 18) + 'px ' + FONT; c.textAlign = 'left'; c.fillText(U.ad, x + 8, 52);
-    if (U.unique) { c.fillStyle = '#c8a23a'; c.font = 'bold 22px ' + FONT; c.textAlign = 'right'; c.fillText('★', x + 112, 78); }
-    c.textAlign = 'center'; c.font = 'bold 20px ' + FONT; c.fillStyle = (un && !ban && poor) ? '#a8322a' : '#1d2a1f';
-    c.fillText(ban ? 'Yok' : un ? U.cost + ' erzak' : 'Bölüm ' + U.unlock, x + 59, 196);
-    if (B.cds[k] > 0) { c.fillStyle = 'rgba(20,30,20,.55)'; const hh = 176 * B.cds[k] / U.cd; c.fillRect(x, 30 + 176 - hh, 118, hh); }
+    c.save(); if (!un || ban) c.globalAlpha = 0.4; c.drawImage(unitIcon(U), x + 4, 61, 110, 115); c.restore();
+    if (B.cds[k] > 0) { c.fillStyle = 'rgba(20,30,20,.55)'; const hh = 116 * Math.min(1, B.cds[k] / U.cd); c.fillRect(x + 4, 176 - hh, 110, hh); }
+    // ad ve bedel kendi zemininde: çizim ve bekleme perdesi altta kalır
+    const acik = un && !ban; c.fillStyle = acik ? RENK.krem : RENK.soluk; c.fillRect(x + 4, 34, 110, 26); c.fillRect(x + 4, 176, 110, 26); if (U.unique) c.fillRect(x + 90, 58, 24, 26);
+    c.fillStyle = RENK.yazi; c.textAlign = 'left'; sigdir(c, U.ad, 102, 18); c.fillText(U.ad, x + 8, 52);
+    if (U.unique) { c.fillStyle = RENK.yildizKoyu; c.font = 'bold 22px ' + FONT; c.textAlign = 'right'; c.fillText('★', x + 112, 78); }
+    const bedel = ban ? 'Yok' : un ? U.cost + ' erzak' : 'Bölüm ' + U.unlock; c.textAlign = 'center'; c.fillStyle = acik ? (poor ? RENK.kirmiziDugme[1] : RENK.yazi) : RENK.yazi; sigdir(c, bedel, 106, 20); c.fillText(bedel, x + 59, 196);
     btn('unit' + k, x, 30, 118, 176, () => H.trySpawn(k));
   });
   // seçilen iki güç
@@ -367,10 +379,11 @@ function drawHud(force) {
   B.pw.forEach((id, k) => { const x = 1138, y = 30 + k * 64, P = H.PW(id), cost = H.pwCost(id), rd = B.mana >= cost;
     card(x, y, 118, 58, true, rd);
     c.save(); rr(c, x, y, 118, 58, 12); c.clip(); const fw = 118 * Math.min(1, B.mana / cost); const fg = c.createLinearGradient(x, 0, x + 118, 0); fg.addColorStop(0, '#c8401f'); fg.addColorStop(1, '#ffb347'); c.fillStyle = fg; c.globalAlpha = 0.8; c.fillRect(x, y, fw, 58); c.restore();
-    c.fillStyle = '#1d2a1f'; c.textAlign = 'left'; c.font = '26px ' + FONT; c.fillText(P.ic, x + 6, y + 38); c.font = 'bold 18px ' + FONT; c.fillText(SH[id], x + 40, y + 26); c.font = '15px ' + FONT; c.fillText(cost + ' ocak', x + 40, y + 47);
+    c.fillStyle = RENK.krem; c.fillRect(x + 37, y + 6, 76, 46);   // ad ve bedel ocak dolgusunun üstünde değil, kendi zemininde
+    c.fillStyle = RENK.yazi; c.textAlign = 'left'; c.font = '26px ' + FONT; c.fillText(P.ic, x + 6, y + 38); sigdir(c, SH[id], 71, 18); c.fillText(SH[id], x + 40, y + 26); sigdir(c, cost + ' ocak', 71, 15); c.fillText(cost + ' ocak', x + 40, y + 47);
     btn('pw' + k, x, y, 118, 58, () => H.power(k)); });
   // hız, mola, konum
-  const sm = (id, x, label, fn) => { card(x, 162, 36, 44, true); c.fillStyle = '#1d2a1f'; c.font = 'bold 17px ' + FONT; c.textAlign = 'center'; c.fillText(label, x + 18, 191); btn(id, x, 162, 36, 44, fn); };
+  const sm = (id, x, label, fn) => { card(x, 162, 36, 44, true); c.fillStyle = RENK.yazi; c.font = 'bold 17px ' + FONT; c.textAlign = 'center'; c.fillText(label, x + 18, 191); btn(id, x, 162, 36, 44, fn); };
   const smY = 160;
   sm('speed', 1138, '×' + B.speed, () => { B.speed = B.speed >= 3 ? 1 : B.speed + 1; });
   sm('pause', 1179, '❚❚', () => setVrPause(true));
@@ -380,20 +393,20 @@ function drawHud(force) {
 function panelButtons(P, list) { P.btns = list; }
 function drawResult(r) {
   const P = resPanel, c = P.c.getContext('2d'); c.clearRect(0, 0, P.w, P.h);
-  rr(c, 4, 4, P.w - 8, P.h - 8, 18); c.fillStyle = '#f2ecd6'; c.fill(); c.strokeStyle = '#b9ad84'; c.lineWidth = 4; c.stroke();
+  rr(c, 4, 4, P.w - 8, P.h - 8, 18); c.fillStyle = RENK.krem; c.fill(); c.strokeStyle = RENK.cizgi; c.lineWidth = 4; c.stroke();
   c.save(); rr(c, 4, 4, P.w - 8, 64, 18); c.clip(); const g = c.createLinearGradient(0, 0, 0, 64); g.addColorStop(0, '#4a6450'); g.addColorStop(1, '#2c3e2f'); c.fillStyle = g; c.fillRect(0, 0, P.w, 70); c.restore();
-  c.fillStyle = '#c8a23a'; c.fillRect(4, 66, P.w - 8, 4);
-  c.fillStyle = '#f2ecd6'; c.font = 'bold 26px ' + FONT; c.textAlign = 'left'; c.fillText('Gelen Kutusu · Hisar Divanı', 30, 46);
-  c.fillStyle = '#1d2a1f'; c.font = 'bold 42px ' + FONT;
+  c.fillStyle = RENK.vurgu; c.fillRect(4, 66, P.w - 8, 4);
+  c.fillStyle = RENK.krem; c.font = 'bold 26px ' + FONT; c.textAlign = 'left'; c.fillText('Gelen Kutusu · Hisar Divanı', 30, 46);
+  c.fillStyle = RENK.yazi; c.font = 'bold 42px ' + FONT;
   c.fillText(r.endless ? 'Sonsuz Dalga: ' + r.wave + ' dalga' : r.win ? (r.last ? 'Kara Kule yıkıldı!' : 'Zafer: ' + r.ad) : 'Hisar düştü', 30, 130);
-  if (r.endless) { c.font = 'bold 26px ' + FONT; c.fillStyle = r.rec ? '#3f7a3a' : '#5a5444'; c.fillText((r.rec ? 'Yeni rekor! ' : '') + 'En iyi: ' + r.best + ' dalga', 30, 176); }
-  if (r.win) { c.font = '52px ' + FONT; for (let k = 0; k < 3; k++) { c.fillStyle = k < r.stars ? '#c8a23a' : '#cfc6a6'; c.fillText('★', 30 + k * 58, 196); } }
-  c.fillStyle = '#1d2a1f'; c.font = '26px ' + FONT;
+  if (r.endless) { c.font = 'bold 26px ' + FONT; c.fillStyle = r.rec ? RENK.yesil : RENK.ikinci; c.fillText((r.rec ? 'Yeni rekor! ' : '') + 'En iyi: ' + r.best + ' dalga', 30, 176); }
+  if (r.win) yildizlar(c, 30, 196, 58, 46, r.stars);
+  c.textAlign = 'left'; c.fillStyle = RENK.yazi; c.font = '26px ' + FONT;
   const rows = [['Leş', r.kills], ['Ganimet', r.gold + ' akçe']]; if (r.win || r.endless) rows.push([r.endless ? 'Dalga ödülü' : 'Zafer ödülü', r.bonus + ' akçe']); rows.push(['Hazine', r.hazine + ' akçe']);
   rows.forEach(([a, b], k) => { const y = (r.win || r.endless ? 250 : 200) + k * 38; c.textAlign = 'left'; c.fillText(a, 30, y); c.textAlign = 'right'; c.font = 'bold 26px ' + FONT; c.fillText(b, P.w - 30, y); c.font = '26px ' + FONT; c.strokeStyle = '#d4c9a4'; c.lineWidth = 2; c.beginPath(); c.moveTo(30, y + 12); c.lineTo(P.w - 30, y + 12); c.stroke(); });
-  if (r.rk) { c.fillStyle = '#3f7a3a'; c.font = 'bold 22px ' + FONT; c.textAlign = 'left'; c.fillText('Yeni rütbe: ' + r.rk.ad, 300, 186); }
+  if (r.rk) { c.fillStyle = RENK.yesil; c.textAlign = 'left'; sigdir(c, 'Yeni rütbe: ' + r.rk.ad, 560, 22); c.fillText('Yeni rütbe: ' + r.rk.ad, 300, 186); }
   const btns = [];
-  const B2 = (label, x, w, primary, fn) => { rr(c, x, 432, w, 64, 10); const gg = c.createLinearGradient(0, 432, 0, 496); gg.addColorStop(0, primary ? '#5f9152' : '#8a8570'); gg.addColorStop(1, primary ? '#3a6232' : '#5f5a48'); c.fillStyle = gg; c.fill(); c.fillStyle = '#fff'; c.font = 'bold 28px ' + FONT; c.textAlign = 'center'; c.fillText(label, x + w / 2, 474); btns.push({ id: label, x, y: 432, w, h: 64, fn }); };
+  const B2 = (label, x, w, primary, fn) => { dugme(c, label, x, 432, w, 64, primary ? RENK.dugme : RENK.gri, 28); btns.push({ id: label, x, y: 432, w, h: 64, fn }); };
   B2('Haritaya Dön', 30, 260, false, () => openMap(r.win ? r.i + 1 : r.i));
   if (r.endless) { B2('Tekrar ▸', 550, 320, true, () => startVrEndless()); panelButtons(P, btns); P.tex.needsUpdate = true; P.m.visible = true; return; }
   B2('Tekrar', 310, 220, false, () => startVrLevel(r.i));
@@ -403,12 +416,12 @@ function drawResult(r) {
 }
 function drawPause() {
   const P = pausePanel, c = P.c.getContext('2d'); c.clearRect(0, 0, P.w, P.h);
-  rr(c, 4, 4, P.w - 8, P.h - 8, 18); c.fillStyle = '#f2ecd6'; c.fill(); c.strokeStyle = '#b9ad84'; c.lineWidth = 4; c.stroke();
-  c.fillStyle = '#1d2a1f'; c.textAlign = 'center'; c.font = 'bold 44px ' + FONT; c.fillText('Mola', P.w / 2, 90);
+  rr(c, 4, 4, P.w - 8, P.h - 8, 18); c.fillStyle = RENK.krem; c.fill(); c.strokeStyle = RENK.cizgi; c.lineWidth = 4; c.stroke();
+  c.fillStyle = RENK.yazi; c.textAlign = 'center'; c.font = 'bold 44px ' + FONT; c.fillText('Mola', P.w / 2, 90);
   c.font = '24px ' + FONT; c.fillText('Ordu bekliyor. Yerini değiştirdiysen ⌖ ile alanı önüne getir.', P.w / 2, 136);
   const btns = [];
-  const B2 = (label, x, w, primary, fn) => { rr(c, x, 230, w, 80, 12); const gg = c.createLinearGradient(0, 230, 0, 310); gg.addColorStop(0, primary ? '#5f9152' : '#b84a3c'); gg.addColorStop(1, primary ? '#3a6232' : '#7c2a21'); c.fillStyle = gg; c.fill(); c.fillStyle = '#fff'; c.font = 'bold 32px ' + FONT; c.fillText(label, x + w / 2, 282); btns.push({ id: label, x, y: 230, w, h: 80, fn }); };
-  { rr(c, 250, 158, 400, 56, 12); c.fillStyle = '#c8a23a'; c.fill(); c.fillStyle = '#1d2a1f'; c.font = 'bold 26px ' + FONT; c.fillText('👁 Görünüm: ' + VIEWS[view].ad + ' ▸', 450, 196); btns.push({ id: 'view', x: 250, y: 158, w: 400, h: 56, fn: () => { cycleView(); drawPause(); } }); }
+  const B2 = (label, x, w, primary, fn) => { dugme(c, label, x, 230, w, 80, primary ? RENK.dugme : RENK.kirmiziDugme, 32); btns.push({ id: label, x, y: 230, w, h: 80, fn }); };
+  { rr(c, 250, 158, 400, 56, 12); c.fillStyle = RENK.vurgu; c.fill(); c.fillStyle = RENK.yazi; c.font = 'bold 26px ' + FONT; c.fillText('👁 Görünüm: ' + VIEWS[view].ad + ' ▸', 450, 196); btns.push({ id: 'view', x: 250, y: 158, w: 400, h: 56, fn: () => { cycleView(); drawPause(); } }); }
   B2('Haritaya Dön', 60, 360, false, () => openMap(H.B ? H.B.i : null));
   B2('Devam', 480, 360, true, () => setVrPause(false));
   panelButtons(P, btns); P.tex.needsUpdate = true;
@@ -421,27 +434,27 @@ function setVrPause(p) {
 
 /* ---------------- VR içi sefer haritası + ordugâh (gözlüğü çıkarmadan bölüm seçimi ve geliştirme) ---------------- */
 function wrap(c, txt, x, y, maxW, lh, maxLines) {
-  const words = String(txt).split(' '); let line = '', n = 0;
+  const words = H.yz(String(txt)).split(' '); let line = '', n = 0;
   for (const w of words) { const t = line ? line + ' ' + w : w; if (c.measureText(t).width > maxW && line) { c.fillText(line, x, y + n * lh); n++; line = w; if (n >= maxLines) return; } else line = t; }
   if (line && n < maxLines) c.fillText(line, x, y + n * lh);
 }
 function topLv() { return Math.max(0, Math.min(S.unlocked, H.NLV) - 1); }
 function drawMap() {
   const P = mapPanel, c = P.c.getContext('2d'), btns = []; c.clearRect(0, 0, P.w, P.h);
-  rr(c, 4, 4, P.w - 8, P.h - 8, 18); c.fillStyle = '#f2ecd6'; c.fill(); c.strokeStyle = '#b9ad84'; c.lineWidth = 4; c.stroke();
+  rr(c, 4, 4, P.w - 8, P.h - 8, 18); c.fillStyle = RENK.krem; c.fill(); c.strokeStyle = RENK.cizgi; c.lineWidth = 4; c.stroke();
   c.save(); rr(c, 4, 4, P.w - 8, 70, 18); c.clip(); const g = c.createLinearGradient(0, 0, 0, 70); g.addColorStop(0, '#4a6450'); g.addColorStop(1, '#2c3e2f'); c.fillStyle = g; c.fillRect(0, 0, P.w, 76); c.restore();
-  c.fillStyle = '#c8a23a'; c.fillRect(4, 72, P.w - 8, 4);
-  const tab = (id, label, x, w) => { const on = mapTab === id; rr(c, x, 14, w, 48, 10); c.fillStyle = on ? '#f2ecd6' : 'rgba(242,236,214,.18)'; c.fill(); c.fillStyle = on ? '#2c3e2f' : '#f2ecd6'; c.font = 'bold 24px ' + FONT; c.textAlign = 'center'; c.fillText(label, x + w / 2, 46); btns.push({ id: 'tab' + id, x, y: 14, w, h: 48, fn: () => { mapTab = id; } }); };
+  c.fillStyle = RENK.vurgu; c.fillRect(4, 72, P.w - 8, 4);
+  const tab = (id, label, x, w) => { const on = mapTab === id; rr(c, x, 14, w, 48, 10); c.fillStyle = on ? RENK.krem : 'rgba(242,236,214,.18)'; c.fill(); c.fillStyle = on ? '#2c3e2f' : RENK.krem; c.font = 'bold 24px ' + FONT; c.textAlign = 'center'; c.fillText(label, x + w / 2, 46); btns.push({ id: 'tab' + id, x, y: 14, w, h: 48, fn: () => { mapTab = id; } }); };
   tab('map', 'Sefer Haritası', 20, 230); tab('camp', 'Ordugâh', 262, 170);
-  { rr(c, 444, 14, 236, 48, 10); c.fillStyle = '#c8a23a'; c.fill(); c.fillStyle = '#1d2a1f'; c.font = 'bold 21px ' + FONT; c.textAlign = 'center'; c.fillText('👁 ' + VIEWS[view].ad + ' ▸', 562, 45); btns.push({ id: 'view', x: 444, y: 14, w: 236, h: 48, fn: () => { cycleView(); } }); }
-  c.fillStyle = '#f5d36b'; c.font = 'bold 26px ' + FONT; c.textAlign = 'right'; c.fillText(S.gold + ' akçe', P.w - 26, 47);
-  const B2 = (label, x, y, w, h, kind, fn, dis) => { rr(c, x, y, w, h, 12); const gg = c.createLinearGradient(0, y, 0, y + h); const col = dis ? ['#cfc6a6', '#b9ad84'] : kind === 1 ? ['#5f9152', '#3a6232'] : kind === 2 ? ['#b84a3c', '#7c2a21'] : ['#8a8570', '#5f5a48']; gg.addColorStop(0, col[0]); gg.addColorStop(1, col[1]); c.fillStyle = gg; c.fill(); c.fillStyle = dis ? '#8a8570' : '#fff'; c.font = 'bold ' + Math.round(h * 0.42) + 'px ' + FONT; c.textAlign = 'center'; c.fillText(label, x + w / 2, y + h * 0.66); if (!dis) btns.push({ id: label, x, y, w, h, fn }); };
+  { rr(c, 444, 14, 236, 48, 10); c.fillStyle = RENK.vurgu; c.fill(); c.fillStyle = RENK.yazi; c.font = 'bold 21px ' + FONT; c.textAlign = 'center'; c.fillText('👁 ' + VIEWS[view].ad + ' ▸', 562, 45); btns.push({ id: 'view', x: 444, y: 14, w: 236, h: 48, fn: () => { cycleView(); } }); }
+  c.fillStyle = RENK.yildiz; c.font = 'bold 26px ' + FONT; c.textAlign = 'right'; c.fillText(S.gold + ' akçe', P.w - 26, 47);
+  const B2 = (label, x, y, w, h, kind, fn, dis) => { dugme(c, label, x, y, w, h, dis ? RENK.pasif : kind === 1 ? RENK.dugme : kind === 2 ? RENK.kirmiziDugme : RENK.gri, Math.max(20, Math.round(h * 0.42))); if (!dis) btns.push({ id: label, x, y, w, h, fn }); };
   if (mapTab === 'map') {
     const i = mapSel, L = H.LEVELS[i], R = H.REGIONS[L.region], M = H.MODS[L.mod], top = topLv();
-    c.textAlign = 'left'; c.fillStyle = '#5a5444'; c.font = '24px ' + FONT; c.fillText((L.region + 1) + '. bölge · ' + R.ad, 30, 116);
-    c.fillStyle = '#1d2a1f'; c.font = 'bold 50px ' + FONT; c.fillText('Bölüm ' + (i + 1), 30, 172);
+    c.textAlign = 'left'; c.fillStyle = RENK.ikinci; c.font = '24px ' + FONT; c.fillText((L.region + 1) + '. bölge · ' + R.ad, 30, 116);
+    c.fillStyle = RENK.yazi; c.font = 'bold 50px ' + FONT; c.fillText('Bölüm ' + (i + 1), 30, 172);
     c.font = 'bold 30px ' + FONT; c.fillText(L.ad, 30, 214);
-    c.font = '46px ' + FONT; const st = S.stars[i] || 0; for (let k = 0; k < 3; k++) { c.fillStyle = k < st ? '#c8a23a' : '#d4c9a4'; c.fillText('★', 640 + k * 74, 172); }
+    yildizlar(c, 636, 172, 74, 46, S.stars[i] || 0); c.textAlign = 'left';
     let y = 258; c.font = '22px ' + FONT; c.fillStyle = '#3a3a2a';
     if (L.boss) { c.fillStyle = '#7c2a21'; c.font = 'bold 23px ' + FONT; c.fillText('☠ Dev: ' + H.FOES[L.boss].ad + (L.boss2 ? ' ve ' + H.FOES[L.boss2].ad : ''), 30, y); y += 34; }
     if (M) { c.fillStyle = '#2c3e2f'; c.font = 'bold 23px ' + FONT; c.fillText(M.ic + ' ' + M.ad + ':', 30, y); c.font = '22px ' + FONT; const w0 = c.measureText(M.ic + ' ' + M.ad + ': ').width; wrap(c, M.d, 30 + w0, y, P.w - 60 - w0, 28, 1); y += 34; }
@@ -455,11 +468,11 @@ function drawMap() {
   } else {
     H.UPS.forEach((u, k) => {
       const y = 84 + k * 48, l = S.up[u.id], mx = H.upMax(u), max = l >= mx, cost = H.upCost(u, l);
-      c.textAlign = 'left'; c.fillStyle = '#1d2a1f'; c.font = 'bold 21px ' + FONT; c.fillText(u.ad + (u.id === 'silah' ? ' · ' + H.SILAH[l].ad : ''), 30, y + 22);
-      c.fillStyle = '#5a5444'; c.font = '14px ' + FONT; wrap(c, u.desc, 30, y + 40, 420, 16, 1);
-      c.fillStyle = '#1d2a1f'; c.font = 'bold 20px ' + FONT; c.textAlign = 'center'; c.fillText(l + ' / ' + mx, 530, y + 24);
-      c.fillStyle = '#d4c9a4'; c.fillRect(470, y + 32, 120, 7); c.fillStyle = '#c8a23a'; c.fillRect(470, y + 32, 120 * l / mx, 7);
-      B2(max ? 'Tamam' : 'Geliştir · ' + cost, 620, y + 4, 250, 40, 1, () => { if (S.up[u.id] >= mx || S.gold < cost) return; S.gold -= cost; S.up[u.id]++; H.save(); H.SFX.upgrade(); }, max || S.gold < cost);
+      c.textAlign = 'left'; c.fillStyle = RENK.yazi; c.font = 'bold 21px ' + FONT; c.fillText(u.ad + (u.id === 'silah' ? ' · ' + H.SILAH[l].ad : ''), 30, y + 22);
+      c.font = '15px ' + FONT; wrap(c, u.desc, 30, y + 40, 420, 16, 1);
+      c.fillStyle = RENK.yazi; c.font = 'bold 20px ' + FONT; c.textAlign = 'center'; c.fillText(l + ' / ' + mx, 530, y + 24);
+      c.fillStyle = '#d4c9a4'; c.fillRect(470, y + 32, 120, 7); c.fillStyle = RENK.vurgu; c.fillRect(470, y + 32, 120 * l / mx, 7);
+      B2(max ? H.yz('Tamam', 'seviye') : 'Geliştir · ' + cost, 620, y + 4, 250, 40, 1, () => { if (S.up[u.id] >= mx || S.gold < cost) return; S.gold -= cost; S.up[u.id]++; H.save(); H.SFX.upgrade(); }, max || S.gold < cost);
       c.strokeStyle = '#d4c9a4'; c.lineWidth = 2; c.beginPath(); c.moveTo(30, y + 47); c.lineTo(P.w - 30, y + 47); c.stroke();
     });
     B2('Sefer Haritası ▸', 350, 534, 520, 76, 1, () => { mapTab = 'map'; });
@@ -660,11 +673,11 @@ function sync(dt) {
   pa.needsUpdate = true; pc.needsUpdate = true;
   // uçan yazılar (+akçe)
   textPool.forEach(t => t.m.visible = false);
-  B.texts.slice(0, 12).forEach((t, k) => { const s = textSprite(k); if (s.txt !== t.txt) { const c = s.c.getContext('2d'); c.clearRect(0, 0, 128, 40); c.font = 'bold 28px ' + FONT; c.textAlign = 'center'; c.lineWidth = 5; c.strokeStyle = '#000'; c.strokeText(t.txt, 64, 30); c.fillStyle = t.col; c.fillText(t.txt, 64, 30); s.tex.needsUpdate = true; s.txt = t.txt; }
+  B.texts.slice(0, 12).forEach((t, k) => { const s = textSprite(k); if (s.txt !== t.txt) { const c = s.c.getContext('2d'); c.clearRect(0, 0, 128, 40); c.font = 'bold 28px ' + FONT; c.textAlign = 'center'; c.lineWidth = 5; c.lineJoin = 'round'; c.lineWidth = 7; c.strokeStyle = '#0d120e'; c.strokeText(t.txt, 64, 30); c.fillStyle = t.col; c.fillText(t.txt, 64, 30); s.tex.needsUpdate = true; s.txt = t.txt; }
     s.m.position.set(X(t.x), Yh(t.y), 0.02); s.m.rotation.y = Math.atan2(camLocal.x - s.m.position.x, camLocal.z - s.m.position.z); s.m.material.opacity = Math.min(1, t.life * 2); });
   // duyuru
   const bn = B.banner, bt = bn ? bn.txt : '';
-  if (bt !== banner.txt) { const c = banner.c.getContext('2d'); c.clearRect(0, 0, 1024, 96); if (bn) { c.font = 'bold 60px ' + FONT; c.textAlign = 'center'; c.lineWidth = 9; c.strokeStyle = 'rgba(0,0,0,.85)'; c.strokeText(bt, 512, 70); c.fillStyle = bn.col; c.fillText(bt, 512, 70); } banner.tex.needsUpdate = true; banner.txt = bt; }
+  if (bt !== banner.txt) { const c = banner.c.getContext('2d'); c.clearRect(0, 0, 1024, 96); if (bn) { sigdir(c, bt, 996, 60); c.textAlign = 'center'; c.lineJoin = 'round'; c.lineWidth = 12; c.strokeStyle = '#0d120e'; c.strokeText(bt, 512, 70); c.fillStyle = bn.col; c.fillText(bt, 512, 70); } banner.tex.needsUpdate = true; banner.txt = bt; }
   banner.m.material.opacity = bn ? Math.min(1, bn.life * 2, (bn.max - bn.life) * 4 + 0.2) : 0;
   banner.m.rotation.y = Math.atan2(camLocal.x - banner.m.position.x, camLocal.z - banner.m.position.z);
   // üsler
@@ -749,7 +762,7 @@ function startPreview(i, opts) {
 
 /* 2D menüye bağla */
 function bindUi() {
-  const go = i => enterXR(i).catch(e => { console.warn(e); alert('Masadaki Savaş başlatılamadı: ' + (e && e.message || e)); });
+  const go = i => enterXR(i).catch(e => { console.warn(e); alert(H.yz('Masadaki Savaş başlatılamadı') + ': ' + (e && e.message || e)); });
   const lv = document.getElementById('lvVR');
   if (lv) lv.addEventListener('click', () => { document.getElementById('ovLv').classList.remove('on'); const i = H.selLv; if (i != null) go(i); });
   const pv = document.getElementById('prVR');
@@ -765,12 +778,12 @@ if (/[?&]quest=1/.test(location.search) && H.xrModes) {
     if (document.getElementById('questGate')) return;
     const d = document.createElement('div'); d.id = 'questGate';
     d.style.cssText = 'position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(#2c3e2f,#0d1410);color:#f2ecd6;font:bold 28px ' + FONT + ';cursor:pointer;text-align:center';
-    d.innerHTML = '<div style="font-size:54px;color:#f5d36b">Hisar: Kara Gece</div><div style="padding:22px 44px;border-radius:16px;background:linear-gradient(#5f9152,#3a6232);border:3px solid #c8a23a">🥽 Masaya Otur</div><div style="font-size:18px;opacity:.7">Bir Mr. Anduv! yapımıdır.</div>';
+    d.innerHTML = '<div style="font-size:54px;color:#f5d36b">Hisar: Kara Gece</div><div style="padding:22px 44px;border-radius:16px;background:linear-gradient(var(--dugme1),var(--dugme2));border:3px solid #c8a23a">🥽 Masaya Otur</div><div style="font-size:18px;opacity:.7">Bir Mr. Anduv! yapımıdır.</div>';
     d.onclick = () => enterXR(null, { map: true }).then(() => d.remove()).catch(e => console.warn(e));
     document.body.appendChild(d);
   };
   enterXR(null, { map: true }).catch(gate);
   window.addEventListener('hisar-xr-end', gate);
 }
-window.HISAR_VR = { enterXR, startPreview, startVrLevel, placeBoard: () => placeBoard(renderer.xr.isPresenting ? renderer.xr.getCamera() : camera), get scene() { return scene; }, get renderer() { return renderer; }, get board() { return board; }, ctrls, drawHud, onSelect, cycleView, get view() { return view; }, castFrom, sync, setVrPause, openMap, get resPanel() { return resPanel; }, get mapPanel() { return mapPanel; }, get mapOpen() { return mapOpen; }, get mapSel() { return mapSel; } };
+window.HISAR_VR = { enterXR, startPreview, startVrLevel, placeBoard: () => placeBoard(renderer.xr.isPresenting ? renderer.xr.getCamera() : camera), get scene() { return scene; }, get renderer() { return renderer; }, get board() { return board; }, ctrls, drawHud, onSelect, cycleView, get view() { return view; }, castFrom, sync, setVrPause, openMap, drawMap, get hudPanel() { return hudPanel; }, get pausePanel() { return pausePanel; }, get resPanel() { return resPanel; }, get mapPanel() { return mapPanel; }, get mapOpen() { return mapOpen; }, get mapSel() { return mapSel; } };
 H.onResult = r => { if (window.__XR_ON) { H.B.shown = true; drawResult(r); } };

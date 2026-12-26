@@ -8,7 +8,10 @@
 <style>
 :root{--cream:#f2ecd6;--cream2:#e6dcbc;--ink:#1d2a1f;--accent:#c8a23a;--red:#a8322a;--green:#35692f;--muted:#524d3a;--line:#b9ad84;
   /* G154: soluk (kilitli, parası yetmeyen) öğe saydamlaştırılmaz; kendi zemini ve yazısı vardır */
-  --soluk:#cfc6a6;--soluk-yazi:#3a3628}
+  --soluk:#cfc6a6;--soluk-yazi:#3a3628;
+  /* düğme dolguları (beyaz yazı okunur) ve yıldız şeridi: sayfa ile VR panelleri (vr.js) aynı değişkenleri okur */
+  --dugme1:#4d7d41;--dugme2:#33582b;--gri1:#736e5b;--gri2:#565141;--kirmizi1:#b84a3c;--kirmizi2:#7c2a21;
+  --yildiz:#f5d36b;--yildiz-bos:#b4beb0;--yildiz-zemin:#2c3e2f;--yildiz-koyu:#7a5c0c}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 html,body{margin:0;height:100%;background:#0d120e;overflow:hidden;font-family:Tahoma,Verdana,"Segoe UI",sans-serif;color:var(--ink);touch-action:none}
 #wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
@@ -24,10 +27,10 @@ canvas.full{position:absolute;left:0;top:0}
 .gold{font-weight:bold;color:#f5d36b;font-size:15px}
 .panel{background:var(--cream);border:1px solid var(--line);box-shadow:0 2px 0 #8a7f5c,0 6px 18px rgba(0,0,0,.35)}
 .panel>h3{margin:0;background:linear-gradient(#4a6450,#2c3e2f);color:var(--cream);font-size:14px;padding:8px 10px;border-bottom:2px solid var(--accent)}
-.btn{display:inline-block;background:linear-gradient(#4d7d41,#33582b);color:#fff;border:1px solid #23401f;border-radius:3px;padding:10px 18px;font-weight:bold;font-size:16px;cursor:pointer;text-align:center;font-family:inherit;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.btn{display:inline-block;background:linear-gradient(var(--dugme1),var(--dugme2));color:#fff;border:1px solid #23401f;border-radius:3px;padding:10px 18px;font-weight:bold;font-size:16px;cursor:pointer;text-align:center;font-family:inherit;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
 .btn:active{transform:translateY(1px)}
-.btn.gray{background:linear-gradient(#736e5b,#565141);border-color:#3d3a2e}
-.btn.red{background:linear-gradient(#b84a3c,#7c2a21);border-color:#4d1812}
+.btn.gray{background:linear-gradient(var(--gri1),var(--gri2));border-color:#3d3a2e}
+.btn.red{background:linear-gradient(var(--kirmizi1),var(--kirmizi2));border-color:#4d1812}
 .btn.dis{background:var(--soluk);color:var(--soluk-yazi);border-color:#8a7f5c;box-shadow:none;pointer-events:none}
 .footbar{position:absolute;left:0;right:0;bottom:0;height:62px;background:linear-gradient(#2c3e2f,#16221a);border-top:2px solid var(--accent);display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:0 16px}
 .footbar .hint{color:var(--cream);opacity:.8;font-size:13px;margin-right:auto}
@@ -58,8 +61,8 @@ canvas.full{position:absolute;left:0;top:0}
 .lv{height:58px;cursor:pointer;position:relative}
 .lv .n{font-size:20px;font-weight:bold;color:#2c3e2f;text-align:center;margin-top:8px}
 /* yıldızlar koyu şeritte: altın, açık zeminde okunmuyordu */
-.lv .s,.lvst,.res .stars{width:max-content;background:#2c3e2f;color:#f5d36b;border-radius:9px}
-.lv .s .off,.lvst .off,.res .stars .off{color:#b4beb0}
+.lv .s,.lvst,.res .stars{width:max-content;background:var(--yildiz-zemin);color:var(--yildiz);border-radius:9px}
+.lv .s .off,.lvst .off,.res .stars .off{color:var(--yildiz-bos)}
 .lv .s{margin:1px auto 0;padding:0 5px;font-size:12px;letter-spacing:1px}
 .lv .s:empty{display:none}
 .lv .tg{position:absolute;right:3px;top:1px;font-size:11px;color:var(--red);font-weight:bold}
@@ -132,7 +135,7 @@ canvas.full{position:absolute;left:0;top:0}
 .pcard .cs{position:absolute;bottom:0;padding-bottom:1px;background:var(--kz);white-space:nowrap;letter-spacing:-.3px;left:0;right:0;text-align:center;font-size:10px;font-weight:bold;z-index:1;color:#5a4a2a}
 .pcard.on{--kz:#e4f0d4;border-color:#3f7a3a;box-shadow:0 0 0 1px #3f7a3a}
 .pcard.lock{--kz:var(--soluk);cursor:default}
-.pcard.uq::after{content:'★';position:absolute;right:0;top:14px;padding:0 2px;background:var(--kz);color:#7a5c0c;font-size:12px;line-height:1.1;z-index:1}
+.pcard.uq::after{content:'★';position:absolute;right:0;top:14px;padding:0 2px;background:var(--kz);color:var(--yildiz-koyu);font-size:12px;line-height:1.1;z-index:1}
 .pchip{padding:6px 7px;background:#fff8e4;border:2px solid #d4c9a4;border-radius:4px;cursor:pointer;font-weight:bold;font-size:12px;white-space:nowrap;flex:none}
 .pchip.on{border-color:#c8401f;background:#fde3c8}.pchip.lock{background:var(--soluk);color:var(--soluk-yazi);cursor:default}
 .pfoe{width:48px;height:52px;background:#2a2433;border-radius:4px;position:relative;flex:none;cursor:pointer}
@@ -164,7 +167,7 @@ canvas.full{position:absolute;left:0;top:0}
 .rhSat{border:1px solid #d4c9a4;background:#fffbea;padding:6px 9px;margin-bottom:6px;font-size:12.5px;line-height:1.45}
 .rhSat b{display:block;font-size:13px;color:#2c3e2f}
 .rhSat.yeni{border:2px solid var(--accent);background:#fbf1cf}
-.rhSat.yeni b::after{content:" · yeni";color:#7a5c0c;font-weight:normal;font-size:11px}
+.rhSat.yeni b::after{content:" · yeni";color:var(--yildiz-koyu);font-weight:normal;font-size:11px}
 .ayar{width:100%;border-collapse:collapse;font-size:13px}
 .ayar td{padding:6px 10px;border-bottom:1px solid #d4c9a4;vertical-align:middle}
 .ayar tr:nth-child(even){background:#ebe3c8}
@@ -178,7 +181,8 @@ canvas.full{position:absolute;left:0;top:0}
 #tost{position:absolute;left:50%;bottom:76px;transform:translateX(-50%);background:rgba(30,46,33,.95);color:var(--cream);border:1px solid var(--accent);padding:8px 14px;font-size:13px;border-radius:3px;z-index:30;display:none;max-width:700px;text-align:center}
 #tost.on{display:block}
 #rotate{display:none;position:fixed;inset:0;background:#0d120e;color:var(--cream);align-items:center;justify-content:center;text-align:center;font-size:18px;z-index:99;padding:30px}
-@media (orientation:portrait) and (max-width:900px){#rotate{display:flex}}
+/* dil sorusu dikte açılınca ardındaki "yan çevir" yazısı seçilmesin (soru %94 örtü) */
+@media (orientation:portrait) and (max-width:900px){#rotate{display:flex}#dilSoru{background:#0a0814!important}}
 </style>
 </head>
 <body>
@@ -1459,7 +1463,7 @@ function renderCamp(){
   UPS.forEach(u=>{const l=S.up[u.id],mx=upMax(u),max=l>=mx,cost=upCost(u,l);const tr=document.createElement('tr');
     const now=u.id==='silah'?' · <b>Şu an: '+SILAH[l].ad+'</b>':'';
     tr.innerHTML='<td><div class="unm">'+u.ad+'</div><div class="ud">'+u.desc+now+'</div></td><td class="ulv"><b>'+l+'</b> / '+mx+'<div class="ubar"><i style="width:'+(l/mx*100)+'%"></i></div></td><td style="text-align:right"></td>';
-    const b=document.createElement('div');b.className='btn'+(max||S.gold<cost?' dis':'');b.textContent=max?'Tamam':'Geliştir · '+cost;
+    const b=document.createElement('div');b.className='btn'+(max||S.gold<cost?' dis':'');b.textContent=max?yz('Tamam','seviye'):'Geliştir · '+cost;
     b.onclick=()=>{if(S.up[u.id]>=mx||S.gold<cost)return;S.gold-=cost;S.up[u.id]++;save();SFX.upgrade();show('camp');};
     tr.lastChild.appendChild(b);t.appendChild(tr);});
   document.getElementById('ranks').innerHTML=RANKS.map(x=>{const on=hasRank(x.at);
@@ -1578,6 +1582,9 @@ function rhSavasBasi(){
 }
 let helpFrom='menu';
 function openHelp(from){helpFrom=from;rhTemizle();show('help');}
+/* İngilizce karşılık: sayfaya ve tuvale çizilmeyen yazılar (paylaşma, e-posta, uyarı) ve iki anlamlı sözcükler.
+   dil.js yalnız yazının kendisine bakar; yz('Aç','pencere') sözlükteki "Aç@pencere" kaydını ister. */
+function yz(m,bag){if(!window.DIL||DIL.kod!=='en')return m;return (bag&&window.DIL_EN[m+'@'+bag])||DIL.t(m);}
 /* bildirim ve soru pencereleri */
 let tostT=0;
 function tost(m){const t=document.getElementById('tost');t.textContent=m;t.classList.add('on');clearTimeout(tostT);tostT=setTimeout(()=>t.classList.remove('on'),2600);}
@@ -1588,20 +1595,20 @@ function sor(baslik,metin,dugmeler){
   document.getElementById('ovAsk').classList.add('on');
 }
 /* ilerleme özeti (e-posta gövdesi için; yalnız kullanıcı kendisi gönderirse gider) */
-function ilerleme(){let st=0;(S.stars||[]).forEach(x=>st+=x||0);return 'Bölüm '+Math.min(S.unlocked,LEVELS.length)+'/'+LEVELS.length+' · ★ '+st+'/'+(LEVELS.length*3)+' · '+S.gold+' akçe';}
+function ilerleme(){let st=0;(S.stars||[]).forEach(x=>st+=x||0);return yz('Bölüm '+Math.min(S.unlocked,LEVELS.length))+'/'+LEVELS.length+' · ★ '+st+'/'+(LEVELS.length*3)+' · '+S.gold+' akçe';}
 /* paylaş: telefonun paylaşım menüsü, yoksa tarayıcınınki, yoksa panoya kopyala */
 async function paylas(metin){
-  metin=metin||'Hisar: Kara Gece — Hisar\'ı savun, Kara Kule\'yi yık! Anadolu efsanelerinden yaratıklara karşı 1923 bölümlük kale savunması. Reklamsız, internetsiz.';
+  metin=yz(metin||'Hisar: Kara Gece — Hisar\'ı savun, Kara Kule\'yi yık! Anadolu efsanelerinden yaratıklara karşı 1923 bölümlük kale savunması. Reklamsız, internetsiz.');
   const url=magazaUrl(),P=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Share;
   try{
-    if(P&&P.share){await P.share({title:'Hisar: Kara Gece',text:metin,url,dialogTitle:'Arkadaşına öner'});return;}
+    if(P&&P.share){await P.share({title:'Hisar: Kara Gece',text:metin,url,dialogTitle:yz('Arkadaşına öner')});return;}
     if(navigator.share){await navigator.share({title:'Hisar: Kara Gece',text:metin,url});return;}
   }catch(e){if(/cancel|abort/i.test((e&&(e.message||e.name))||''))return;}
   try{await navigator.clipboard.writeText(metin+' '+url);tost('Bağlantı kopyalandı, istediğin yere yapıştır.');}catch(e){tost(url);}
 }
 function bizeYaz(){
-  const konu='Hisar: Kara Gece – Görüş ve öneri ('+SURUM+', '+platform()+')';
-  const govde='Merhaba, oyunla ilgili görüşüm ve önerim:\n\n\n— Sürüm '+SURUM+' · '+platform()+' · '+ilerleme();
+  const konu='Hisar: Kara Gece – '+yz('Görüş ve öneri')+' ('+SURUM+', '+platform()+')';
+  const govde=yz('Merhaba, oyunla ilgili görüşüm ve önerim:')+'\n\n\n— '+yz('Sürüm '+SURUM)+' · '+platform()+' · '+ilerleme();
   location.href='mailto:emreanduvart@gmail.com?subject='+encodeURIComponent(konu)+'&body='+encodeURIComponent(govde);
 }
 /* puan: yalnız iOS/Android; ilk kez kazanılan 5., 10. ve 20. bölümde (2+ yıldız) ya da sefer sonunda; en çok 2 kez, yenilgide asla */
@@ -1643,10 +1650,10 @@ function renderSettings(){
   if(window.GrafikAyar)satir('Grafik','Otomatik cihaza göre seçer; Düşük ışıltıyı azaltır, pil ve ısı için',GrafikAyar.deger(),'gray',()=>{GrafikAyar.dongu();renderSettings();});   // G152
   satir('Dil · Language','Şu an: '+(window.DIL?DIL.ad():'Türkçe'),'Değiştir','gray',()=>{if(window.DIL)DIL.degistir();});
   satir('Rehber ipuçları','Yeni bir şeyle ilk karşılaştığında kısa ipucu',d.kapali?'Kapalı':'Açık',d.kapali?'gray':'',()=>{const x=rhDurum();x.kapali=!x.kapali;rhKaydet(x);renderSettings();});
-  satir('Nasıl Oynanır','Bütün ipuçları ve Divan\'ın talimatı','Aç','gray',()=>openHelp('settings'));
+  satir('Nasıl Oynanır','Bütün ipuçları ve Divan\'ın talimatı',yz('Aç','pencere'),'gray',()=>openHelp('settings'));
   if(mobil())satir('Oyunu puanla','Mağazanın kendi puan ekranı açılır','★ Puan ver','',puanVer);
   if(window.BildirimOrtak&&BildirimOrtak.var()){const ba=BildirimOrtak.acikMi();satir('Bildirimler','Surlardan haber: gece baskınları, kervanlar, Divan',ba?'Açık':'Kapalı',ba?'':'gray',async()=>{await BildirimOrtak.degistir();renderSettings();});}
-  if(window.TamSurum&&TamSurum.satisVar()&&TamSurum.kilitVar()){satir('Tam Sürüm','Bütün bölgeler ve Kara Kule, tek seferlik '+TamSurum.fiyat(),'★ Tam Sürüm','',()=>TamSurum.ac(()=>renderSettings()));
+  if(window.TamSurum&&TamSurum.satisVar()&&TamSurum.kilitVar()){satir('Tam Sürüm',yz('Bütün bölgeler ve Kara Kule, tek seferlik')+' '+TamSurum.fiyat(),'★ Tam Sürüm','',()=>TamSurum.ac(()=>renderSettings()));
     satir('Satın alımı geri yükle','Bu hesapta daha önce alındıysa açar','Geri yükle','gray',()=>TamSurum.geriYukle().then(()=>renderSettings()));}
   if(window.Vitrin&&Vitrin.liste().length)satir(Vitrin.yazi('satir'),Vitrin.yazi('alt'),Vitrin.yazi('git'),'gray',()=>Vitrin.ac());
   satir('Arkadaşına öner','Oyunu paylaş','Paylaş','gray',()=>paylas());
@@ -1704,7 +1711,7 @@ function loop(now){
   if(cur==='battle'&&B){if(!B.paused){for(let k=0;k<B.speed;k++)step(dt);ambienceTick(dt);rhSavas();}draw();hud();}
 }
 paintBgs();show('menu');requestAnimationFrame(loop);
-window.HISAR={startLevel,step,trySpawn,fire,endGame,power,POWERS,PW,pwCost,UNIT_D,PG,ENDLESS_AT,upMax,SILAH,loadoutFor,powersFor,unitById,startEndless,openPrep,prepCommit,get prI(){return prI;},get prEnd(){return prEnd;},get B(){return B;},S,show,UNITS,LEVELS,REGIONS,MODS,UPS,upCost,UPMAX,NLV,RSZ,DIFF,buildLevels,fireCost,openLv,save,
+window.HISAR={yz,startLevel,step,trySpawn,fire,endGame,power,POWERS,PW,pwCost,UNIT_D,PG,ENDLESS_AT,upMax,SILAH,loadoutFor,powersFor,unitById,startEndless,openPrep,prepCommit,get prI(){return prI;},get prEnd(){return prEnd;},get B(){return B;},S,show,UNITS,LEVELS,REGIONS,MODS,UPS,upCost,UPMAX,NLV,RSZ,DIFF,buildLevels,fireCost,openLv,save,
   LOOK,FOES,RANKS,RPAL,GY,drawFig,drawHorse,makeBg,shade,srand,SFX,ambience,ambienceTick,setPause,unitUnlocked,unitBanned,hasRank,
   tick(dt){T+=dt;},get T(){return T;},onResult:null,get selLv(){return selLv;},setCurReg(r){curReg=r;}};
 // Masadaki Savaş (VR/MR): yalnızca WebXR destekleyen cihazlarda yüklenir
