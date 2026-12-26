@@ -1,10 +1,10 @@
 import json,re
 g={}
-for f in ['sozluk1.py','sozluk2.py','sozluk3.py','sozluk4.py']:
+for f in ['sozluk1.py','sozluk2.py','sozluk3.py','sozluk4.py','sozluk5.py']:
     try: exec(open(__import__('os').path.join(__import__('os').path.dirname(__file__),f)).read(),g)
     except FileNotFoundError: pass
 D={}
-for k in ['D','D2','REG','FIRST','NOUN','ADJ','LINES','D4']:
+for k in ['D','D2','REG','FIRST','NOUN','ADJ','LINES','D4','D5']:
     D.update(g.get(k,{}))
 # çok cümleli kayıtların cümlelerini de ayrı kayıt yap (cümle sayıları eşitse)
 sp=lambda x: re.split(r'(?<=[.!?…])\s+',x)
