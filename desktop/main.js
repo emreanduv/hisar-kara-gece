@@ -45,10 +45,10 @@ function pencereAc() {
   });
 }
 
-// macOS'ta menü olmazsa Cmd+Q ve Cmd+H çalışmaz; öbürlerinde menü yok
+// macOS'ta menü olmazsa Cmd+Q ve Cmd+H çalışmaz, F11'i de sistem kullanır (tam ekran: Ctrl+Cmd+F); öbürlerinde menü yok
 function menuKur() {
   Menu.setApplicationMenu(process.platform !== 'darwin' ? null : Menu.buildFromTemplate([
-    { label: OYUN.ad, submenu: [{ role: 'hide' }, { role: 'hideOthers' }, { type: 'separator' }, { role: 'quit' }] },
+    { label: OYUN.ad, submenu: [{ role: 'togglefullscreen', label: 'Tam Ekran · Full Screen' }, { type: 'separator' }, { role: 'hide' }, { role: 'hideOthers' }, { type: 'separator' }, { role: 'quit' }] },
     { role: 'windowMenu' }
   ]));
 }
