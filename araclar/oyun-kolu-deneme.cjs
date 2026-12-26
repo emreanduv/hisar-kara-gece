@@ -35,20 +35,19 @@ const D = { a: 0, b: 1, x: 2, y: 3, lb: 4, rb: 5, lt: 6, rt: 7, geri: 8, start: 
   // Ayarlar: kutunun kırptığı satırlara da kolla inilir, soru penceresinin ardındakilere inilmez
   for (const [w, y] of [[844, 390], [667, 375], [1280, 800]]) {
     const ad = `Ayarlar ${w}x${y}: `; await s.setViewportSize({ width: w, height: y }); await s.evaluate(() => { document.getElementById('ayarKutu').scrollTop = 0; show('settings'); surerYaz(); }); await s.waitForTimeout(250);
-    const satir = () => s.evaluate(() => { const o = document.querySelector('.kol-odak'), t = o && o.closest('#ayarT tr'); if (!t) return null; const k = document.getElementById('ayarKutu').getBoundingClientRect(), r = o.getBoundingClientRect(); return (r.top >= k.top - 1 && r.bottom <= k.bottom + 1 - (document.getElementById('ayarKutu').classList.contains('sonda') ? 0 : 24) ? '' : 'GÖRÜNMÜYOR ') + t.querySelector('.unm').textContent; });
-    const kenar = () => s.evaluate(() => { const k = document.getElementById('ayarKutu'); return [k.scrollHeight - k.clientHeight - k.scrollTop > 4, getComputedStyle(k, '::after').visibility === 'visible' && getComputedStyle(k, '::after').content !== 'none']; });
-    // Çekirdeğin kendi sınaması: kutu tam satır arasında bitiyor, kenar payı yok; gerçek oyun kolu yalnız kırpılmış satırı aday saydığı için ilerleyebilir
-    await s.evaluate(() => { const k = document.getElementById('ayarKutu'), st = document.createElement('style'); st.id = 'tamSatir'; st.textContent = '#ayarKutu{scroll-padding:0!important}#ayarKutu::after{display:none!important}'; document.head.appendChild(st);
-      const b = k.getBoundingClientRect(), u = k.offsetHeight / b.height, l = [...k.querySelectorAll('tr')].map((t) => t.getBoundingClientRect().bottom).filter((x) => x < b.bottom); k.style.bottom = 'auto'; k.style.height = (l[l.length - 1] - b.top) * u + 'px'; });
+    const satir = () => s.evaluate(() => { const o = document.querySelector('.kol-odak'), t = o && o.closest('#ayarT tr'); if (!t) return null; const k = document.getElementById('ayarKutu').getBoundingClientRect(), r = o.getBoundingClientRect(); return (r.top >= k.top - 1 && r.bottom <= k.bottom + 1 ? '' : 'GÖRÜNMÜYOR ') + t.querySelector('.unm').textContent; });
+    const kenar = () => s.evaluate(() => { const k = document.getElementById('ayarKutu'); return [k.scrollHeight - k.clientHeight - k.scrollTop >= 12, (() => { const o = document.getElementById('ayarDevam'), r = o.getBoundingClientRect(); return getComputedStyle(o).visibility === 'visible' && r.height > 8 && r.top >= k.getBoundingClientRect().bottom - 1; })()]; });
+    // Çekirdeğin kendi sınaması: kutu tam satır arasında bitiyor; gerçek oyun kolu yalnız kırpılmış satırı aday saydığı için ilerleyebilir
+    await s.evaluate(() => { const k = document.getElementById('ayarKutu'), b = k.getBoundingClientRect(), u = k.offsetHeight / b.height, l = [...k.querySelectorAll('tr')].map((t) => t.getBoundingClientRect().bottom).filter((x) => x < b.bottom); k.style.bottom = 'auto'; k.style.height = (l[l.length - 1] - b.top) * u + 'px'; });
     for (let i = 0; i < 20 && !/Verilerimi sil$/.test(await satir() || ''); i++) { await bas('asa'); if (await odak() === 'Ana Menü') break; } const inen = await satir() || await odak();
     h(/Verilerimi sil$/.test(inen || ''), ad + 'kutu tam satırda bitince de son satıra inildi: ' + String(inen).replace('GÖRÜNMÜYOR ', ''));
-    await s.evaluate(() => { document.getElementById('tamSatir').remove(); const k = document.getElementById('ayarKutu'); k.style.height = ''; k.style.bottom = '74px'; k.scrollTop = 0; surerYaz(); }); await s.waitForTimeout(150);
+    await s.evaluate(() => { const k = document.getElementById('ayarKutu'); k.style.height = ''; k.style.bottom = '96px'; k.scrollTop = 0; surerYaz(); }); await s.waitForTimeout(150);
     const ilkKenar = await kenar(); await foto('ayarlar-' + w);
     const hepsi = await s.evaluate(() => [...document.querySelectorAll('#ayarT .unm')].map((x) => x.textContent)), gez = new Set();
     for (let i = 0; i < 20 && await satir() !== hepsi[0]; i++) await bas('yuk');
     for (let i = 0; i < hepsi.length + 3; i++) { gez.add(await satir()); if (gez.has(hepsi[hepsi.length - 1])) break; await bas('asa'); }
     const kalan = hepsi.filter((x) => !gez.has(x)); h(!kalan.length, ad + (kalan.length ? 'kolla ulaşılamayan satırlar: ' + kalan.join(', ') : hepsi.length + ' satırın hepsine kolla inildi'));
-    const sonKenar = await kenar(); h(ilkKenar[0] && ilkKenar[1] && !sonKenar[0] && !sonKenar[1], ad + 'devamı var kenarı başta görünüyor, sonda kalkıyor'); await foto('ayarlar-son-' + w);
+    const sonKenar = await kenar(); h(ilkKenar[0] && ilkKenar[1] && !sonKenar[0] && !sonKenar[1], ad + 'devamı var şeridi başta görünüyor, sonda kalkıyor'); await foto('ayarlar-son-' + w);
     if (kalan.length) continue;
     await bas('asa'); h(await s.evaluate(() => { const o = document.querySelector('.kol-odak'); return !!o && o.dataset.go === 'menu'; }), ad + 'son satırın altında Ana Menü'); await bas('yuk'); h(await satir() === hepsi[hepsi.length - 1], ad + 'yukarı basınca son satıra dönüldü');
     await bas('a'); h(await s.evaluate(() => document.getElementById('ovAsk').classList.contains('on')), ad + 'A ile Verilerimi sil soruldu');
