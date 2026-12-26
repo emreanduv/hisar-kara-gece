@@ -330,6 +330,8 @@ def masa(o, b):
     for k in range(3): t("mola", "() => HISAR_VR.setVrPause(true)"); js("HISAR_VR.cycleView()")
     for ad, x in (("zafer", ("true", "false", "false", 2, "false", "null", 9, 9)), ("son zafer, rütbe", ("true", "false", "false", 1, "true", "RANKS[0]", 1922, 1922)), ("yenilgi", ("false", "false", "false", 0, "false", "null", 9, 9)), ("Sonsuz Dalga, rekor", ("false", "true", "true", 0, "false", "null", 9, 9)), ("Sonsuz Dalga", ("false", "true", "false", 0, "false", "null", 9, 9))): t(ad, SONUC % x)
     for i in (0, 9, 50, 53, 73, 74): t(f"harita, bölüm {i + 1}", f"() => HISAR_VR.openMap({i})")
+    # 1923 bölümün mod ve bölüm açıklaması haritaya sığıyor mu (sığmayan yazının sonu sessizce düşer)
+    for y in pg.evaluate("""() => { const u = S.unlocked, l = new Set(), w = HISAR_VR.wrap; S.unlocked = LEVELS.length; for (let i = 0; i < LEVELS.length; i++) { w.kesildi = null; HISAR_VR.openMap(i); HISAR_VR.drawMap(); if (w.kesildi) l.add(w.kesildi) } S.unlocked = u; return [...l] }"""): o.bulgu("VR paneli: harita", y, zemin="yazının sonu kesildi")
     for g in (2600, 0): js(f"S.gold = {g}; HISAR_VR.mapPanel.btns.find(b => b.id === 'tabcamp').fn()"); t("Ordugâh", "() => HISAR_VR.drawMap()"); js("HISAR_VR.openMap(74)")
     if os.environ.get("KARE"):
         for ad, is_ in (("harita", "HISAR_VR.openMap(9)"), ("kamp", "HISAR_VR.mapPanel.btns.find(b => b.id === 'tabcamp').fn(); HISAR_VR.drawMap()"), ("sonuc", "(" + SONUC % ("true", "false", "false", 2, "false", "RANKS[0]", 9, 9) + ")()"), ("mola", "HISAR_VR.setVrPause(true)"), ("hud", "startLevel(74); B.food = 100; B.mana = 35; B.cds[1] = 2; HISAR_VR.drawHud(true)")):

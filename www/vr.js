@@ -370,7 +370,7 @@ function drawHud(force) {
     // ad ve bedel kendi zemininde: çizim ve bekleme perdesi altta kalır
     const acik = un && !ban; c.fillStyle = acik ? RENK.krem : RENK.soluk; c.fillRect(x + 4, 34, 110, 26); c.fillRect(x + 4, 176, 110, 26); if (U.unique) c.fillRect(x + 90, 58, 24, 26);
     c.fillStyle = RENK.yazi; c.textAlign = 'left'; sigdir(c, U.ad, 102, 18); c.fillText(U.ad, x + 8, 52);
-    if (U.unique) { c.fillStyle = RENK.yildizKoyu; c.font = 'bold 22px ' + FONT; c.textAlign = 'right'; c.fillText('★', x + 112, 78); }
+    if (U.unique) { c.fillStyle = acik ? RENK.yildizKoyu : RENK.yazi; c.font = 'bold 22px ' + FONT; c.textAlign = 'right'; c.fillText('★', x + 112, 78); }
     const bedel = ban ? 'Yok' : un ? U.cost + ' erzak' : 'Bölüm ' + U.unlock; c.textAlign = 'center'; c.fillStyle = acik ? (poor ? RENK.kirmiziDugme[1] : RENK.yazi) : RENK.yazi; sigdir(c, bedel, 106, 20); c.fillText(bedel, x + 59, 196);
     btn('unit' + k, x, 30, 118, 176, () => H.trySpawn(k));
   });
@@ -435,8 +435,9 @@ function setVrPause(p) {
 /* ---------------- VR içi sefer haritası + ordugâh (gözlüğü çıkarmadan bölüm seçimi ve geliştirme) ---------------- */
 function wrap(c, txt, x, y, maxW, lh, maxLines) {
   const words = H.yz(String(txt)).split(' '); let line = '', n = 0;
-  for (const w of words) { const t = line ? line + ' ' + w : w; if (c.measureText(t).width > maxW && line) { c.fillText(line, x, y + n * lh); n++; line = w; if (n >= maxLines) return; } else line = t; }
-  if (line && n < maxLines) c.fillText(line, x, y + n * lh);
+  for (const w of words) { const t = line ? line + ' ' + w : w; if (c.measureText(t).width > maxW && line) { c.fillText(line, x, y + n * lh); n++; line = w; if (n >= maxLines) { wrap.kesildi = txt; return n; } } else line = t; }
+  if (line) { c.fillText(line, x, y + n * lh); n++; }
+  return n;   // kaç satır tuttu; kesilen yazı wrap.kesildi'de (deneme bakar)
 }
 function topLv() { return Math.max(0, Math.min(S.unlocked, H.NLV) - 1); }
 function drawMap() {
@@ -457,8 +458,8 @@ function drawMap() {
     yildizlar(c, 636, 172, 74, 46, S.stars[i] || 0); c.textAlign = 'left';
     let y = 258; c.font = '22px ' + FONT; c.fillStyle = '#3a3a2a';
     if (L.boss) { c.fillStyle = '#7c2a21'; c.font = 'bold 23px ' + FONT; c.fillText('☠ Dev: ' + H.FOES[L.boss].ad + (L.boss2 ? ' ve ' + H.FOES[L.boss2].ad : ''), 30, y); y += 34; }
-    if (M) { c.fillStyle = '#2c3e2f'; c.font = 'bold 23px ' + FONT; c.fillText(M.ic + ' ' + M.ad + ':', 30, y); c.font = '22px ' + FONT; const w0 = c.measureText(M.ic + ' ' + M.ad + ': ').width; wrap(c, M.d, 30 + w0, y, P.w - 60 - w0, 28, 1); y += 34; }
-    c.fillStyle = '#3a3a2a'; c.font = '22px ' + FONT; wrap(c, L.brief, 30, y, P.w - 60, 28, Math.max(1, Math.floor((404 - y) / 28)));
+    if (M) { c.fillStyle = '#2c3e2f'; c.font = 'bold 23px ' + FONT; c.fillText(M.ic + ' ' + M.ad + ':', 30, y); const w0 = c.measureText(M.ic + ' ' + M.ad + ':').width + 8; c.font = '22px ' + FONT; y += 28 * wrap(c, M.d, 30 + w0, y, P.w - 60 - w0, 28, 2) + 6; }
+    c.fillStyle = '#3a3a2a'; c.font = '22px ' + FONT; wrap(c, L.brief, 30, y, P.w - 60, 28, Math.max(1, Math.floor((436 - y) / 28)));
     const nav = [['« 10', -10], ['‹', -1], ['›', 1], ['10 »', 10]];
     nav.forEach(([lb, d], k) => { const j = Math.max(0, Math.min(top, i + d)); B2(lb, 30 + k * 132, 440, 120, 66, 0, () => { mapSel = j; mapDressT = 0.35; }, j === i); });
     B2('Son bölüm', 568, 440, 140, 66, 0, () => { mapSel = top; mapDressT = 0.35; }, i === top);
@@ -785,5 +786,5 @@ if (/[?&]quest=1/.test(location.search) && H.xrModes) {
   enterXR(null, { map: true }).catch(gate);
   window.addEventListener('hisar-xr-end', gate);
 }
-window.HISAR_VR = { enterXR, startPreview, startVrLevel, placeBoard: () => placeBoard(renderer.xr.isPresenting ? renderer.xr.getCamera() : camera), get scene() { return scene; }, get renderer() { return renderer; }, get board() { return board; }, ctrls, drawHud, onSelect, cycleView, get view() { return view; }, castFrom, sync, setVrPause, openMap, drawMap, get hudPanel() { return hudPanel; }, get pausePanel() { return pausePanel; }, get resPanel() { return resPanel; }, get mapPanel() { return mapPanel; }, get mapOpen() { return mapOpen; }, get mapSel() { return mapSel; } };
+window.HISAR_VR = { enterXR, startPreview, startVrLevel, placeBoard: () => placeBoard(renderer.xr.isPresenting ? renderer.xr.getCamera() : camera), get scene() { return scene; }, get renderer() { return renderer; }, get board() { return board; }, ctrls, drawHud, onSelect, cycleView, get view() { return view; }, castFrom, sync, setVrPause, openMap, drawMap, wrap, get hudPanel() { return hudPanel; }, get pausePanel() { return pausePanel; }, get resPanel() { return resPanel; }, get mapPanel() { return mapPanel; }, get mapOpen() { return mapOpen; }, get mapSel() { return mapSel; } };
 H.onResult = r => { if (window.__XR_ON) { H.B.shown = true; drawResult(r); } };
