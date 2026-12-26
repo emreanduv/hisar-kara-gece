@@ -58,7 +58,10 @@ function menuKur() {
 if (!app.requestSingleInstanceLock()) app.quit();
 else {
   app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });
-  app.whenReady().then(() => { session.defaultSession.setSpellCheckerEnabled(false); menuKur(); pencereAc(); powerSaveBlocker.start('prevent-display-sleep'); });   // G75: ekran kararmasın
+  app.whenReady().then(() => {
+    session.defaultSession.setSpellCheckerLanguages([]);   // yoksa açılışta Google'dan yazım sözlüğü indiriyor; oyun internete bağlanmaz
+    menuKur(); pencereAc(); powerSaveBlocker.start('prevent-display-sleep');   // G75: ekran kararmasın
+  });
   app.on('before-quit', () => { try { session.defaultSession.flushStorageData(); } catch (e) { /* */ } });
   app.on('window-all-closed', () => app.quit());
 }
