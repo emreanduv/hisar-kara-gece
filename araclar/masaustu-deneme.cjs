@@ -34,12 +34,10 @@ async function ac() {
   const f11 = () => o.a.evaluate(({ BrowserWindow }) => { const w = BrowserWindow.getAllWindows()[0].webContents; w.sendInputEvent({ type: 'keyDown', keyCode: 'F11' }); w.sendInputEvent({ type: 'keyUp', keyCode: 'F11' }); });
   // macOS geçişi canlandırmalı ve makineye göre yavaş: sabit süre değil, durumun değişmesi beklenir
   const olana = async (v) => { for (let i = 0; i < 60; i++) { if (await te() === v) return true; await bekle(250); } return false; };
-  // Mac'te F11 sistemindir: oradaki deneme menüdeki Tam Ekran (Ctrl+Cmd+F) öğesiyle yapılır
-  const mac = os.platform() === 'darwin';
-  const degis = () => mac ? o.a.evaluate(({ Menu, BrowserWindow }) => { const m = Menu.getApplicationMenu().items[0].submenu.items.find((x) => /fullscreen/i.test(x.role || '')); m.click(undefined, BrowserWindow.getAllWindows()[0]); }).catch((e) => console.log('       menü: ' + e.message.split('\n')[0])) : f11();
-  await degis(); const acildi = await olana(true); await bekle(1500); await o.s.screenshot({ path: path.join(cikti, 'tam-ekran.png') });
-  await degis(); const kapandi = await olana(false); await bekle(1000);
-  h(acildi && kapandi, `tam ekran açılıyor ve kapanıyor (${mac ? 'menü' : 'F11'}; açıldı=${acildi} kapandı=${kapandi})`);
+  await f11(); const acildi = await olana(true); await bekle(1500); await o.s.screenshot({ path: path.join(cikti, 'tam-ekran.png') });
+  await f11(); const kapandi = await olana(false); await bekle(1000);
+  h(await o.a.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].isFullScreenable()), 'pencere tam ekran olabiliyor');
+  h(acildi && kapandi, `tam ekran açılıyor ve kapanıyor (açıldı=${acildi} kapandı=${kapandi})`);
   const iki = spawn(path.resolve(exe), args, { stdio: 'ignore' });
   h(await Promise.race([new Promise((r) => iki.on('exit', () => r(true))), bekle(20000).then(() => false)]), 'ikinci kopya kendiliğinden kapandı');
   await o.s.evaluate(() => localStorage.setItem('masaustu-deneme', 'duruyor'));

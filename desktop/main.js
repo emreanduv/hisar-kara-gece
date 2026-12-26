@@ -26,7 +26,8 @@ function pencereAc() {
   const ekran = screen.getPrimaryDisplay().workAreaSize, p = pencereOku();
   win = new BrowserWindow({
     width: Math.min(p.en || OYUN.en, ekran.width), height: Math.min(p.boy || OYUN.boy, ekran.height),
-    minWidth: OYUN.enAz[0], minHeight: OYUN.enAz[1], fullscreen: !!p.tamEkran,
+    minWidth: OYUN.enAz[0], minHeight: OYUN.enAz[1], ...(p.tamEkran ? { fullscreen: true } : {}),   // fullscreen: false verilirse macOS tam ekranı büsbütün yasaklar
+   
     backgroundColor: OYUN.zemin, title: OYUN.ad, show: false, autoHideMenuBar: true,
     icon: path.join(__dirname, 'build', 'icon.png'),
     webPreferences: { contextIsolation: true, nodeIntegration: false, spellcheck: false }
