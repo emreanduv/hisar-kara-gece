@@ -48,7 +48,7 @@
         }
       ],
       "executableName": "HisarKaraGece",
-      "artifactName": "windows-${version}.${ext}"
+      "artifactName": "hisar-kara-gece-windows-${version}.${ext}"
     },
     "mac": {
       "target": [
@@ -63,7 +63,7 @@
       "identity": "-",
       "hardenedRuntime": false,
       "gatekeeperAssess": false,
-      "artifactName": "macos-${version}.${ext}"
+      "artifactName": "hisar-kara-gece-macos-${version}.${ext}"
     },
     "linux": {
       "target": [
@@ -82,7 +82,7 @@
       ],
       "executableName": "HisarKaraGece",
       "category": "Game",
-      "artifactName": "linux-${version}.${ext}",
+      "artifactName": "hisar-kara-gece-linux-${version}.${ext}",
       "desktop": {
         "entry": {
           "Name": "Hisar: Kara Gece",
