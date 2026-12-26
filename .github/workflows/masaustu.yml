@@ -52,7 +52,14 @@ jobs:
         if: always()
         with: { name: "goruntu-${{ matrix.ad }}", path: goruntu, if-no-files-found: ignore, retention-days: 7 }
       - uses: actions/upload-artifact@v6
-        with: { name: "paket-${{ matrix.ad }}", path: "desktop/dist/${{ matrix.ad }}-*", if-no-files-found: error, retention-days: 7 }
+        with:
+          name: "paket-${{ matrix.ad }}"
+          path: |
+            desktop/dist/${{ matrix.ad }}-*.zip
+            desktop/dist/${{ matrix.ad }}-*.tar.gz
+            desktop/dist/${{ matrix.ad }}-*.AppImage
+          if-no-files-found: error
+          retention-days: 7
   surum:
     needs: derle
     if: github.event_name == 'workflow_dispatch'
@@ -65,5 +72,6 @@ jobs:
       - name: GitHub Release
         env: { GH_TOKEN: "${{ github.token }}", V: "${{ inputs.version_name }}" }
         run: |
+          ls -l paket/windows-*.zip paket/macos-*.zip paket/linux-*.tar.gz paket/linux-*.AppImage   # biri eksikse sürüm açılmaz
           gh release create "masaustu-$V" -R "$GITHUB_REPOSITORY" --title "Masaüstü $V" --notes "Windows, macOS ve Linux paketleri" --prerelease --target "$GITHUB_SHA" 2>/dev/null || true
           gh release upload "masaustu-$V" paket/* -R "$GITHUB_REPOSITORY" --clobber
