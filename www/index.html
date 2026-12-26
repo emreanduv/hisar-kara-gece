@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="tr">
-<head><script src="ses-kurtarici.js?v=6"></script><script src="ses-ayar.js"></script><script src="grafik-ayar.js"></script><script src="titresim.js"></script><script src="ornek-ses.js"></script><script src="dil-en.js"></script><script src="dil.js"></script>
+<head><script src="ses-kurtarici.js?v=6"></script><script src="ses-ayar.js"></script><script src="grafik-ayar.js"></script><script src="titresim.js"></script><script src="oyun-kolu.js"></script><script src="ornek-ses.js"></script><script src="dil-en.js"></script><script src="dil.js"></script>
 <meta charset="utf-8"><script src="esitle.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#1e2e21"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="ikon-192.png">
@@ -30,8 +30,11 @@ canvas.full{position:absolute;left:0;top:0}
 .footbar{position:absolute;left:0;right:0;bottom:0;height:62px;background:linear-gradient(#2c3e2f,#16221a);border-top:2px solid var(--accent);display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:0 16px}
 .footbar .hint{color:var(--cream);opacity:.8;font-size:13px;margin-right:auto}
 /* menu */
-.menuBtns{padding:14px;display:flex;flex-direction:column;gap:10px}
-.menuBtns .btn{width:100%}
+/* iki sütun: Oyunlarımız ve ★ Tam Sürüm eklenince de Ayarlar ekranda kalır */
+.menuBtns{padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.menuBtns .btn{width:auto;padding:14px 4px;font-size:15px;display:flex;align-items:center;justify-content:center}
+.menuBtns #bPlay,.menuBtns #bVR{grid-column:1/-1;font-size:18px}
+#prPows{flex-wrap:wrap}
 .inbox{display:flex;height:calc(100% - 35px)}
 .ilist{width:205px;border-right:1px solid var(--line);overflow:auto;background:#ebe3c8}
 .iitem{padding:7px 9px;border-bottom:1px solid #d4c9a4;font-size:12px;cursor:pointer;color:#3d3a2e}
@@ -239,7 +242,8 @@ canvas.full{position:absolute;left:0;top:0}
         <b>Sur:</b> Ordugâh'tan sur okçuları, mancınık ve hendek kurarsın; Hisar kendini de savunur.<br>
         <b>Sefer:</b> 20 bölge, 1923 bölüm. Her 10 bölümde bir dev; bölge sonunda iki dev. 50. bölümden sonra <b>Sonsuz Dalga</b> açılır.<br>
         <b>Ordugâh:</b> Akçeyle erzak, sur, birlik, Alp Er, güç ocağı, sur savunması ve Alp Er'in silahını kalıcı olarak geliştir.<br>
-        <b>Klavye:</b> 1–6 birlik · A D / ← → Alp · Boşluk 1. güç · Q/E 2. güç · P mola<br>
+        <b>Klavye:</b> 1–6 birlik · A D / ← → Alp · Boşluk 1. güç · Q/E 2. güç · C hız · P mola<br>
+        <b>Oyun kolu:</b> Sol çubuk Alp · A X Y B LB RB birlikler · LT RT güçler · Geri hız · Start mola; menülerde A seç, B geri<br>
         <b>Lisanslar ve kaynaklar:</b> çizimler ve müzik Mr. Anduv!; ses efektleri OpenGameArt CC0 (artisticdude, rubberduck); three.js (MIT)
       </div>
     </div>
@@ -1362,7 +1366,7 @@ function renderMenu(){
   document.getElementById('bSound').textContent='Ses: '+(S.sound?'Açık':'Kapalı');
   const ms=messages();if(!selMsg||!ms.find(x=>x.id===selMsg))selMsg=ms[0].id;
   const il=document.getElementById('ilist');il.innerHTML='';
-  ms.forEach(x=>{const d=document.createElement('div');d.className='iitem'+(x.id===selMsg?' sel':'')+(S.read.indexOf(x.id)<0?' new':'');
+  ms.forEach(x=>{const d=document.createElement('div');d.dataset.kol='';d.className='iitem'+(x.id===selMsg?' sel':'')+(S.read.indexOf(x.id)<0?' new':'');
     d.innerHTML='<b>'+x.subj+'</b>'+x.from;d.onclick=()=>{selMsg=x.id;renderMenu();};il.appendChild(d);});
   const s=ms.find(x=>x.id===selMsg);if(S.read.indexOf(s.id)<0){S.read.push(s.id);save();}
   document.getElementById('ibody').innerHTML='<div class="from">Kimden: '+s.from+'</div><div class="subj">'+s.subj+'</div>'+s.body;
@@ -1385,7 +1389,7 @@ function renderLevels(){
     d.className='panel lv'+(lock?' lock':'')+(L.boss?' boss':'')+(i===top-1&&!S.finished?' cur':'');
     d.innerHTML=(L.mod&&!lock?'<span class="mi">'+MODS[L.mod].ic+'</span>':'')+(L.boss?'<span class="tg">☠</span>':'')+
       '<div class="n">'+(lock?'🔒 '+(i+1):(i+1))+'</div><div class="s">'+(lock?'':starHtml(S.stars[i]||0))+'</div>';
-    if(!lock)d.onclick=()=>openLv(i);g.appendChild(d);}
+    if(!lock){d.dataset.kol='';d.onclick=()=>openLv(i);}g.appendChild(d);}
 }
 function openLv(i){
   selLv=i;const L=LEVELS[i],M=MODS[L.mod];
@@ -1414,14 +1418,14 @@ function openPrep(i,endless){
 function renderPrep(){
   const top=Math.max(S.unlocked,prI+1),L=prEnd?null:LEVELS[prI],ban=L&&MODS[L.mod]&&MODS[L.mod].noUnit,info=document.getElementById('prInfo');
   const ur=document.getElementById('prUnits');ur.innerHTML='';
-  UNITS.forEach(U=>{const lock=top<U.unlock,d=document.createElement('div');d.className='pcard'+(prSel.indexOf(U.id)>=0?' on':'')+(lock?' lock':'')+(U.unique?' uq':'');
+  UNITS.forEach(U=>{const lock=top<U.unlock,d=document.createElement('div');if(!lock)d.dataset.kol='';d.className='pcard'+(prSel.indexOf(U.id)>=0?' on':'')+(lock?' lock':'')+(U.unique?' uq':'');
     d.innerHTML='<span class="nm">'+U.ad+'</span><span class="cs">'+(lock?'Bölüm '+U.unlock:(ban===U.id?'bu bölümde yok':U.cost+' erzak'))+'</span>';d.appendChild(unitIcon(U,64,60,0.82));
     if(!lock)d.onclick=()=>{const k=prSel.indexOf(U.id);info.textContent=U.ad+': '+UNIT_D[U.id];
       if(k>=0)prSel.splice(k,1);else if(prSel.length<6)prSel.push(U.id);else{info.textContent='En fazla 6 birlik götürebilirsin. Önce birini çıkar.';return;}SFX.click();renderPrep();};
     ur.appendChild(d);});
   document.getElementById('prUc').textContent='(6 seç · '+prSel.length+'/6)';
   const pr=document.getElementById('prPows');pr.innerHTML='';
-  POWERS.forEach(P=>{const lock=top<P.unlock,d=document.createElement('div');d.className='pchip'+(prPw.indexOf(P.id)>=0?' on':'')+(lock?' lock':'');
+  POWERS.forEach(P=>{const lock=top<P.unlock,d=document.createElement('div');if(!lock)d.dataset.kol='';d.className='pchip'+(prPw.indexOf(P.id)>=0?' on':'')+(lock?' lock':'');
     d.textContent=P.ic+' '+P.ad+(lock?' · '+P.unlock+'. bölüm':' · '+pwCost(P.id));
     if(!lock)d.onclick=()=>{const k=prPw.indexOf(P.id);info.textContent=P.ad+': '+P.d;if(k>=0)prPw.splice(k,1);else{if(prPw.length>=2)prPw.shift();prPw.push(P.id);}SFX.click();renderPrep();};
     pr.appendChild(d);});
@@ -1470,7 +1474,7 @@ addEventListener('keydown',e=>{if(cur!=='battle'||!B)return;
   if(rhAcik){if(e.key==='Enter'||e.key===' '){e.preventDefault();rhTamam();}return;}
   if(e.key>='1'&&e.key<='6')trySpawn(+e.key-1);
   else if(e.key==='ArrowLeft'||e.code==='KeyA'){if(!B.paused)B.heroIn=-1;}else if(e.key==='ArrowRight'||e.code==='KeyD'){if(!B.paused)B.heroIn=1;}
-  else if(e.key===' '){e.preventDefault();power(0);}else if(e.code==='KeyQ'||e.code==='KeyE'||e.key==='Enter'){e.preventDefault();power(1);}else if(e.code==='KeyP'||e.key==='Escape')setPause(!B.paused);});
+  else if(e.key===' '){e.preventDefault();power(0);}else if(e.code==='KeyQ'||e.code==='KeyE'||e.key==='Enter'){e.preventDefault();power(1);}else if(e.code==='KeyP'||e.key==='Escape')setPause(!B.paused);else if(e.code==='KeyC'&&!e.repeat)document.getElementById('bSpeed').click();});
 addEventListener('keyup',e=>{if(!B)return;if(((e.key==='ArrowLeft'||e.code==='KeyA')&&B.heroIn===-1)||((e.key==='ArrowRight'||e.code==='KeyD')&&B.heroIn===1))B.heroIn=0;});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&B&&cur==='battle'&&!B.over)setPause(true);});
 document.addEventListener('contextmenu',e=>e.preventDefault());
@@ -1632,6 +1636,40 @@ function renderSettings(){
   document.getElementById('ayarSurum').innerHTML='Hisar: Kara Gece '+SURUM+' · <b>Bir Mr. Anduv! yapımıdır.</b>';
 }
 on('bRhTamam',rhTamam);on('bRhKapat',rhKapat);
+
+/* ================= OYUN KOLU (G111; ortak çekirdek oyun-kolu.js) =================
+   Savaşta kol klavye tuşlarına çevrilir; savaş dışında ve açık pencerede düğmeler arasında gezer. */
+(function(){
+  if(!window.OyunKolu)return;
+  const el=id=>document.getElementById(id),acikMi=id=>el(id).classList.contains('on');
+  const SEC='.btn,.sbtn,[data-kol]';
+  const menude=()=>cur!=='battle'||!B||B.over||B.paused||!!rhAcik||acikMi('ovAsk')||acikMi('ovRes');
+  // Menüdeki A basışı savaşa taşıp birlik çıkarmasın: düğmeler bırakılana kadar menüde sayılır
+  let tut=false;
+  const basili=()=>[...(navigator.getGamepads?navigator.getGamepads():[])].some(g=>g&&g.buttons.some(b=>b.pressed));
+  // Seçince yeniden çizilen listelerde (birlik, güç, ayar, geliştirme) odak aynı sırada kalsın
+  let yer=null;
+  document.addEventListener('click',e=>{const k=e.target.closest('#prUnits,#prPows,#ayarT,#ut,#ilist'),x=e.target.closest(SEC);
+    yer=k&&x?[k.id,[...k.querySelectorAll(SEC)].indexOf(x)]:null;},true);
+  const son=id=>{const l=el(id).querySelectorAll('.btn');return l[l.length-1];};
+  OyunKolu.kur({
+    dil:()=>window.DIL?DIL.kod:'tr',bildir:tost,
+    esle:{a:'Digit1',x:'Digit2',y:'Digit3',b:'Digit4',lb:'Digit5',rb:'Digit6',lt:'Space',rt:'KeyE',geri:'KeyC',baslat:'KeyP'},
+    menu:()=>{if(document.getElementById('dilSoru'))return false;const m=menude();if(m)tut=true;else if(tut&&!basili())tut=false;return m||tut;},
+    ilk:()=>{
+      if(rhAcik)return el('bRhTamam');if(acikMi('ovAsk'))return el('askActs').querySelector('.btn.gray')||son('askActs');
+      if(yer){const x=el(yer[0]).querySelectorAll(SEC)[yer[1]];if(x&&x.offsetParent)return x;}
+      if(cur==='battle')return acikMi('ovRes')?son('resActs'):el('bResume');
+      if(acikMi('ovPrep'))return el('prGo');if(acikMi('ovLv'))return el('lvGo');
+      return cur==='menu'?el('bPlay'):cur==='levels'?document.querySelector('.lv.cur')||el('bCur'):cur==='help'?el('bHelpBack'):null;},
+    geriMenu:()=>{
+      const o=document.elementFromPoint(innerWidth/2,innerHeight/2);if(o&&!o.closest('#wrap')&&o!==document.body&&o!==document.documentElement)return false; // başka pencere (Oyunlarımız) açık: çekirdek onun kapat düğmesini bulur
+      if(rhAcik)rhTamam();else if(acikMi('ovAsk')){const g=el('askActs').querySelector('.btn.gray');if(!g)return false;g.click();}
+      else if(cur==='battle'){if(!B||B.over||acikMi('ovRes'))return false;setPause(false);}
+      else if(acikMi('ovPrep'))el('prBack').click();else if(acikMi('ovLv'))el('lvBack').click();
+      else if(cur==='help')el('bHelpBack').click();else if(cur!=='menu')show('menu');}
+  });
+})();
 on('bRhBastan',()=>{rhKaydet({gor:{},kapali:false});rhListe();tost('Rehber baştan gösterilecek.');});
 on('bHelpBack',()=>show(helpFrom==='battle'&&!B?'levels':helpFrom));
 on('bShare',()=>paylas());on('bSettings',()=>show('settings'));
