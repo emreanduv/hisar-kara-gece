@@ -20,3 +20,5 @@ jobs:
       - run: python3 araclar/testler/kontrast.py
       - run: python3 araclar/testler/ingilizce.py
         if: ${{ !cancelled() }}
+      - run: python3 araclar/testler/vr-gorunurluk.py
+        if: ${{ !cancelled() }}

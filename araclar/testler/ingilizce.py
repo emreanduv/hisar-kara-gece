@@ -35,7 +35,8 @@ ORTAK = set("""alp er akıncı akıncıları akçe albastı albastıs bahadır t
   mr anduv malazgirt kaptan mecit dönen sofra yel kanadı yaşam rehberi yokuş yolu kurt tamga nutuk salonu keloğlan hacivat tulpar bitig mehter kurgan yurt türkçe english dil language""".split())
 IKI_ANLAM = [("Ayarlar: Nasıl Oynanır düğmesi", "show('settings')", "[...document.querySelectorAll('#ayarT tr')].find(r => /How to Play/.test(r.textContent)).querySelector('.btn').textContent", "Open"),
              ("Ayarlar: Müzik düğmesi", "show('settings')", "[...document.querySelectorAll('#ayarT tr')].find(r => /^Music/.test(r.textContent)).querySelector('.btn').textContent", "On"),
-             ("Ordugâh: son seviye", "show('camp')", "document.querySelector('#ut .btn.dis').textContent", "Maxed")]
+             ("Ordugâh: son seviye", "show('camp')", "document.querySelector('#ut .btn.dis').textContent", "Maxed"),
+             ("VR savaş çubuğu: Mancınık güç kartı", "", "DIL.t('Mancınık')", "Catapult")]
 VERI = """() => { const l = new Set(), ekle = (x) => { for (const y of String(x || '').split(/<[^>]+>/)) if (/[A-Za-zÇĞİÖŞÜçğıöşü]{2}/.test(y)) l.add(y.trim()) };
   for (const L of LEVELS) { ekle(L.ad); ekle(L.brief) }
   for (const o of [REGIONS, Object.values(MODS), Object.values(FOES), UNITS, POWERS, UPS, RANKS, SILAH]) for (const x of o) { ekle(x.ad); ekle(x.d); ekle(x.desc); ekle(x.who); (x.lines || []).forEach(ekle) }

@@ -318,17 +318,21 @@ function makeBanner() {
 }
 
 /* ---------------- paneller (HUD, sonuç, mola) ---------------- */
-function makePanel(w, h, pw, ph) {
+/* Paneller maketin üstüne çizilir (derinliğe bakılmaz): kale ya da tahta, baş nerede olursa olsun yazıyı ve düğmeyi örtemez.
+   Çizim sırası: sahne → savaş çubuğu → pencere (sonuç, mola, harita) → ışın ve ucu. Işın da aynı sırayla arar (castFrom). */
+const SIRA = { hud: 900, pencere: 910, isin: 920 };
+function makePanel(w, h, pw, ph, sira = SIRA.pencere) {
   const c = canvas(w, h), tex = texOf(c);
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(pw, ph), new THREE.MeshBasicMaterial({ map: tex, transparent: true }));
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(pw, ph), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthTest: false, depthWrite: false })); m.renderOrder = sira;
   return { c, tex, m, w, h, btns: [] };
 }
 function buildPanels() {
-  hudPanel = makePanel(1280, 236, 0.84, 0.155);
+  hudPanel = makePanel(1280, 236, 0.84, 0.155, SIRA.hud);
   hudPanel.m.position.set(0, 0.012, 0.22); hudPanel.m.rotation.x = -0.95; ui.add(hudPanel.m);
-  resPanel = makePanel(900, 520, 0.5, 0.289); resPanel.m.position.set(0, 0.22, 0.02); resPanel.m.visible = false; ui.add(resPanel.m);
-  pausePanel = makePanel(900, 360, 0.44, 0.176); pausePanel.m.position.set(0, 0.2, 0.03); pausePanel.m.visible = false; ui.add(pausePanel.m);
-  mapPanel = makePanel(900, 640, 0.5, 0.356); mapPanel.m.position.set(0, 0.215, 0.04); mapPanel.m.visible = false; ui.add(mapPanel.m);
+  // pencereler kalenin tepesinden yukarıda durur (Harp Masası'nda kale panelin tam önündedir)
+  resPanel = makePanel(900, 520, 0.5, 0.289); resPanel.m.position.set(0, 0.355, 0.02); resPanel.m.visible = false; ui.add(resPanel.m);
+  pausePanel = makePanel(900, 360, 0.44, 0.176); pausePanel.m.position.set(0, 0.3, 0.03); pausePanel.m.visible = false; ui.add(pausePanel.m);
+  mapPanel = makePanel(900, 640, 0.5, 0.356); mapPanel.m.position.set(0, 0.352, 0.04); mapPanel.m.visible = false; ui.add(mapPanel.m);
   banner = makeBanner(); buildParticles();
 }
 const ICONS = {};
@@ -502,8 +506,8 @@ function buildControllers() {
   for (let k = 0; k < 2; k++) {
     const c = renderer.xr.getController(k); scene.add(c);
     const lineGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, 0, -1)]);
-    const line = new THREE.Line(lineGeo, new THREE.LineBasicMaterial({ color: 0xf5d36b, transparent: true, opacity: 0.6 })); line.scale.z = 0.6; c.add(line);
-    const dot = new THREE.Mesh(new THREE.SphereGeometry(0.004, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffe08a })); dot.visible = false; scene.add(dot);
+    const line = new THREE.Line(lineGeo, new THREE.LineBasicMaterial({ color: 0xf5d36b, transparent: true, opacity: 0.6, depthTest: false })); line.renderOrder = SIRA.isin; line.scale.z = 0.6; c.add(line);
+    const dot = new THREE.Mesh(new THREE.SphereGeometry(0.004, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffe08a, transparent: true, depthTest: false })); dot.renderOrder = SIRA.isin; dot.visible = false; scene.add(dot);
     c.userData = { line, dot };
     c.addEventListener('selectstart', () => onSelect(c, true));
     c.addEventListener('selectend', () => onSelect(c, false));
@@ -523,8 +527,9 @@ function castFrom(obj) {
   tmpM.identity().extractRotation(obj.matrixWorld);
   ray.ray.origin.setFromMatrixPosition(obj.matrixWorld);
   ray.ray.direction.set(0, 0, -1).applyMatrix4(tmpM);
-  const hits = ray.intersectObjects(hitTargets(), false);
-  return hits[0] || null;
+  // en yakındaki değil, en üstte çizilen: oyuncu ne görüyorsa ışın ona değer
+  for (const m of hitTargets()) { const h = ray.intersectObject(m, false)[0]; if (h) return h; }
+  return null;
 }
 function panelOf(mesh) { return mesh === mapPanel.m ? mapPanel : mesh === hudPanel.m ? hudPanel : mesh === resPanel.m ? resPanel : mesh === pausePanel.m ? pausePanel : null; }
 function onSelect(c, down) {
@@ -786,5 +791,5 @@ if (/[?&]quest=1/.test(location.search) && H.xrModes) {
   enterXR(null, { map: true }).catch(gate);
   window.addEventListener('hisar-xr-end', gate);
 }
-window.HISAR_VR = { enterXR, startPreview, startVrLevel, placeBoard: () => placeBoard(renderer.xr.isPresenting ? renderer.xr.getCamera() : camera), get scene() { return scene; }, get renderer() { return renderer; }, get board() { return board; }, ctrls, drawHud, onSelect, cycleView, get view() { return view; }, castFrom, sync, setVrPause, openMap, drawMap, wrap, get hudPanel() { return hudPanel; }, get pausePanel() { return pausePanel; }, get resPanel() { return resPanel; }, get mapPanel() { return mapPanel; }, get mapOpen() { return mapOpen; }, get mapSel() { return mapSel; } };
+window.HISAR_VR = { THREE, get camera() { return camera; }, enterXR, startPreview, startVrLevel, placeBoard: () => placeBoard(renderer.xr.isPresenting ? renderer.xr.getCamera() : camera), get scene() { return scene; }, get renderer() { return renderer; }, get board() { return board; }, ctrls, drawHud, onSelect, cycleView, get view() { return view; }, castFrom, sync, setVrPause, openMap, drawMap, wrap, get hudPanel() { return hudPanel; }, get pausePanel() { return pausePanel; }, get resPanel() { return resPanel; }, get mapPanel() { return mapPanel; }, get mapOpen() { return mapOpen; }, get mapSel() { return mapSel; } };
 H.onResult = r => { if (window.__XR_ON) { H.B.shown = true; drawResult(r); } };

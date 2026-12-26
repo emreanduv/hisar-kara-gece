@@ -35,7 +35,7 @@ D5 = {
 "Hisar: Kara Gece'de dev savaşını kazandım: {0} devrildi, {1} alındı! {2} yıldız. Sıra sende, Komutan.":"I won the giant battle in Hisar: Kara Gece: {0} was felled and {1} taken! Stars: {2}. Your turn, Commander.",
 "Merhaba, oyunla ilgili görüşüm ve önerim:":"Hello, here is my feedback and suggestion about the game:","Sürüm {0}":"Version {0}",
 # VR panelleri
-"Ateş":"Fire","Ok":"Arrows","Mancınık":"Volley","Boru":"Horn","Kurtlar":"Wolves","Yok":"Not here","Haritaya Dön":"Back to Map","Son bölüm":"Latest","♾ Sonsuz":"♾ Endless","Oyundan Çık":"Exit Game","Sefere Çık ▸":"Start Campaign ▸","Sefer Haritası ▸":"Campaign Map ▸",
+"Ateş":"Fire","Ok":"Arrows","Mancınık":"Catapult","Boru":"Horn","Kurtlar":"Wolves","Yok":"Not here","Haritaya Dön":"Back to Map","Son bölüm":"Latest","♾ Sonsuz":"♾ Endless","Oyundan Çık":"Exit Game","Sefere Çık ▸":"Start Campaign ▸","Sefer Haritası ▸":"Campaign Map ▸",
 "En iyi: {0} dalga":"Best: {0} waves","Yeni rekor! En iyi: {0} dalga":"New record! Best: {0} waves",
 "Harp Masası":"War Table","Sur Başı":"Rampart","Oda":"Room","👁 {0} ▸":"👁 {0} ▸","👁 Görünüm: {0} ▸":"👁 View: {0} ▸",
 "Ordu bekliyor. Yerini değiştirdiysen ⌖ ile alanı önüne getir.":"The army is waiting. If you moved, press ⌖ to bring the board to you.",

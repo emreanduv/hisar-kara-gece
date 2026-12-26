@@ -771,7 +771,7 @@ window.DIL_EN = {
 "Sürüm {0}": "Version {0}",
 "Ateş": "Fire",
 "Ok": "Arrows",
-"Mancınık": "Volley",
+"Mancınık": "Catapult",
 "Boru": "Horn",
 "Kurtlar": "Wolves",
 "Yok": "Not here",
