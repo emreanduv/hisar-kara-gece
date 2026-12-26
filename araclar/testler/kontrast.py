@@ -318,10 +318,10 @@ def savas_sayfasi(o, b):   # göstergeler, düğmeler, mola, sonuç
 GOZLUK = "Object.defineProperty(navigator, 'xr', { value: { isSessionSupported: async () => true, requestSession: async () => { throw new Error('deneme') }, addEventListener() {} } })"
 SONUC = "() => HISAR.onResult({ win: %s, endless: %s, wave: 9, best: 41, rec: %s, stars: %d, last: %s, rk: %s, kills: 28, gold: 581, bonus: 199, hazine: 98844, i: %d, ad: LEVELS[%d].ad })"
 def masa(o, b):
-    ctx, pg, js = sayfa(o, b, ek=GOZLUK); pg.wait_for_function("document.body.classList.contains('xr-ok')", timeout=120000); m = lambda ad, n, sart, kok=None: o.olc(pg, ad, n, sart, kok)
+    ctx, pg, js = sayfa(o, b, ek=GOZLUK); pg.wait_for_function("document.body.classList.contains('xr-ok')", timeout=120000, polling=100); m = lambda ad, n, sart, kok=None: o.olc(pg, ad, n, sart, kok)
     js("show('menu')"); m("VR: ana menü", 20, "#bVR", "#scrMenu"); js("show('levels'); openLv(9)"); m("VR: bölüm kartı", 6, "#lvVR", "#ovLv"); js("openPrep(74)"); m("VR: Sefer Hazırlığı", 35, "#prVR", "#ovPrep"); ctx.close()
     ctx, pg, js = sayfa(o, b, ek=GOZLUK, sorgu="?quest=1"); pg.wait_for_selector("#questGate"); m = lambda ad, n, sart, kok=None: o.olc(pg, ad, n, sart, kok); m("VR: Masaya Otur", 3, "#questGate", "#questGate"); ctx.close()
-    ctx, pg, js = sayfa(o, b, sorgu="?masa=vr&b=75"); pg.wait_for_function("window.HISAR_VR && HISAR_VR.mapPanel", timeout=120000); t = lambda ad, is_: o.tuval(pg, "VR paneli: " + ad, is_); hud = lambda ad: t(ad, "() => HISAR_VR.drawHud(true)")
+    ctx, pg, js = sayfa(o, b, sorgu="?masa=vr&b=75"); pg.wait_for_function("window.HISAR_VR && HISAR_VR.mapPanel", timeout=120000, polling=100); t = lambda ad, is_: o.tuval(pg, "VR paneli: " + ad, is_); hud = lambda ad: t(ad, "() => HISAR_VR.drawHud(true)")
     js("B.banner = null; __kare(2)"); t("ilk kare", "() => { B.pBase.hp -= 1; B.eBase.hp -= 1; banner('Düşman dalgası!', 1.6, '#ff8a6a'); B.texts.push({ x: 300, y: 200, txt: '+42', col: '#f5d36b', life: 1 }); __kare(1) }")
     js("B.food = 5"); hud("erzak yok"); js("B.food = 999; B.slots = [0, 1, 9, 10, 11, 4]; B.cds = B.cds.map((x, k) => UNITS[B.slots[k]].cd)"); hud("kartlar beklemede")
     for d in (0, 25, 45, 70, 100):
