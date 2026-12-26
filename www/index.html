@@ -163,10 +163,9 @@ canvas.full{position:absolute;left:0;top:0}
 #rhKart .acts{display:flex;gap:10px;justify-content:flex-end;padding:6px 14px 12px}
 #rhKart .acts .btn,.ayar .btn,.puanK .btn{padding:7px 14px;font-size:14px}
 #rhKart h3 small{float:right;font-weight:normal}
-/* listenin sürdüğü belli olsun: altta yumuşak kenar ve ok; sona inince kalkar (scroll-padding: kolla seçilen satır kenarın altında kalmaz) */
-.surer{scroll-padding-bottom:40px}
-.surer::after{content:'▾';display:block;position:sticky;bottom:0;height:34px;line-height:46px;margin-top:-34px;text-align:center;font-size:20px;font-weight:700;color:var(--ink);background:linear-gradient(rgba(242,236,214,0),var(--cream) 80%);pointer-events:none}
-.surer.sonda::after{visibility:hidden}
+/* listenin sürdüğü belli olsun: kutunun altında oklu şerit (yazının üstüne binmez); sona inince ok kalkar */
+.devam{position:absolute;left:24px;right:24px;bottom:74px;height:22px;line-height:22px;text-align:center;font-size:17px;background:#2c3e2f;color:var(--cream);border:1px solid var(--line);border-top:2px solid var(--accent);box-sizing:border-box;pointer-events:none}
+.devam.sonda{visibility:hidden}
 .rhListe{height:calc(100% - 35px);overflow:auto;padding:8px 10px;touch-action:pan-y}
 .rhSat{border:1px solid #d4c9a4;background:#fffbea;padding:6px 9px;margin-bottom:6px;font-size:12.5px;line-height:1.45}
 .rhSat b{display:block;font-size:13px;color:#2c3e2f}
@@ -270,7 +269,8 @@ canvas.full{position:absolute;left:0;top:0}
   <div id="scrSettings" class="screen">
     <canvas class="full bgc" width="960" height="540"></canvas>
     <div class="topbar"><span class="title">Ayarlar</span><span class="sp"></span><span class="badge">Komutan</span></div>
-    <div class="panel surer" id="ayarKutu" style="position:absolute;left:24px;right:24px;top:58px;bottom:74px;overflow:auto"><h3>Komutanın Defteri</h3><table class="ayar" id="ayarT"></table></div>
+    <div class="panel" id="ayarKutu" style="position:absolute;left:24px;right:24px;top:58px;bottom:96px;overflow:auto;scroll-padding:8px"><h3>Komutanın Defteri</h3><table class="ayar" id="ayarT"></table></div>
+    <div class="devam sonda" id="ayarDevam" aria-hidden="true">▾</div>
     <div class="footbar"><span class="hint" id="ayarSurum"></span><div class="btn" data-go="menu">Ana Menü</div></div>
   </div>
 
@@ -1666,8 +1666,8 @@ function renderSettings(){
   satir('Verilerimi sil','Bu cihazdaki ilerleme, akçe, geliştirmeler ve ayarlar','Verilerimi sil','red',verileriSil);
   document.getElementById('ayarSurum').innerHTML='Hisar: Kara Gece '+SURUM+' · <b>Bir Mr. Anduv! yapımıdır.</b>';surerYaz();
 }
-/* Ayarlar'ın altındaki "devamı var" kenarı: liste sığıyorsa ya da sona inildiyse kalkar */
-function surerYaz(){const k=document.getElementById('ayarKutu');k.classList.toggle('sonda',k.scrollTop+k.clientHeight>=k.scrollHeight-4);}
+/* Ayarlar'ın altındaki "devamı var" şeridi: liste sığıyorsa ya da sona inildiyse kalkar */
+function surerYaz(){const k=document.getElementById('ayarKutu');document.getElementById('ayarDevam').classList.toggle('sonda',k.scrollTop+k.clientHeight>=k.scrollHeight-12);}
 document.getElementById('ayarKutu').addEventListener('scroll',surerYaz,{passive:true});
 on('bRhTamam',rhTamam);on('bRhKapat',rhKapat);
 
