@@ -21,5 +21,6 @@ jobs:
           mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y >/dev/null && npm install --no-audit --no-fund playwright && npx playwright install --with-deps chromium
           echo "NODE_PATH=$RUNNER_TEMP/pw/node_modules" >> "$GITHUB_ENV"
       - run: node araclar/testler/kol-denetimi.cjs
+      - run: node araclar/testler/kol-kopus-denetimi.cjs
       - run: node araclar/oyun-kolu-deneme.cjs "$RUNNER_TEMP/kol"
         if: always()
