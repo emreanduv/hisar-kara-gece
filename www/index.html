@@ -5,7 +5,8 @@
 <script>/* Kayıt eşitleme penceresi (G84): oyunun dili ve ilerleme satırı. Açılamayan kayıt en düşük sayılır, öne seçilmez. */
 window.ESITLE_DIL=()=>localStorage.getItem('mranduv.dil');
 window.ESITLE_OZET=(k,d)=>{const e=d==='en';let s;try{s=JSON.parse(k['hisar_kara_gece_v1'])}catch(h){}if(!s||typeof s!=='object')return{metin:k['hisar_kara_gece_v1']?(e?'Unreadable save':'Açılamayan kayıt'):'',puan:-1};
-const y=(Array.isArray(s.stars)?s.stars:[]).reduce((a,b)=>a+(+b||0),0),n=+s.unlocked||1;return{metin:(e?'Level ':'Bölüm ')+n+' · '+y+(e?' stars':' yıldız'),puan:n*1e5+y}};</script>
+const y=(Array.isArray(s.stars)?s.stars:[]).reduce((a,b)=>a+(+b||0),0),n=+s.unlocked||1,w=+s.best||0,a=+s.gold||0;let t=a;try{UPS.forEach(u=>{for(let i=0;i<((s.up||{})[u.id]||0);i++)t+=upCost(u,i)})}catch(h){}   // t: kazanılan bütün akçe, harcanan da içinde
+return{metin:(e?'Level ':'Bölüm ')+n+' · '+y+(e?' stars':' yıldız')+(w?' · '+(e?'Endless Waves '+w:'Sonsuz Dalga '+w):'')+' · '+a+(e?' coins':' akçe'),puan:n*1e3+y*100+w*200+t/10}};</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#1e2e21"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="ikon-192.png">
 <title>Hisar: Kara Gece</title>
