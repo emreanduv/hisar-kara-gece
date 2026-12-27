@@ -22,3 +22,5 @@ jobs:
         if: ${{ !cancelled() }}
       - run: python3 araclar/testler/vr-gorunurluk.py
         if: ${{ !cancelled() }}
+      - run: python3 araclar/testler/silme-denetimi.py   # Verilerimi sil: art arda dokunuş silmez, Tam Sürüm kalır, eski kayıt geri gelmez
+        if: ${{ !cancelled() }}

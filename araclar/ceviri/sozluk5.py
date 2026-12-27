@@ -28,7 +28,7 @@ D5 = {
 "Kule yıkılmaz; dalgalar gittikçe güçlenir, her 5 dalgada bir dev gelir. Dayanabildiğin kadar dayan.":"The Tower can't be destroyed; the waves keep getting stronger and a giant comes every 5 waves. Hold out as long as you can.",
 "Bu cihazdaki bütün oyun verilerin silinecek: açılan bölümler, yıldızlar, akçe, Ordugâh geliştirmeleri, ses ayarı ve rehber.":"All your game data on this device will be deleted: unlocked levels, stars, akçe, Camp upgrades, sound settings and the guide.",
 "Geri alınamaz.":"This cannot be undone.",
-"Oyun hiçbir veriyi bize göndermez; silinecek veriler yalnız bu cihazdadır.":"The game never sends us any data; what will be deleted exists only on this device.",
+"Bu veriler bu cihazda, iPhone ve iPad'de ayrıca senin iCloud hesabında durur; ikisinden de silinir.":"This data is kept on this device and, on iPhone and iPad, also in your own iCloud. It is deleted from both.",
 # sahnedeki büyük harfli adlar (efsane adları özgün kalır)
 "OZAN":"OZAN","HİSAR BEYİ":"LORD OF HISAR","KIZIL BAHADIR":"RED BAHADIR","TEPEGÖZ":"TEPEGÖZ","YELBEGEN":"YELBEGEN","EVREN":"EVREN","ERLİK HAN":"ERLIK HAN","VAN GÖLÜ CANAVARI":"LAKE VAN MONSTER",
 # paylaşma ve e-posta
