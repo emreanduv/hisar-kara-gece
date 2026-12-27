@@ -37,7 +37,7 @@ class Sunucu(http.server.SimpleHTTPRequestHandler):
 
 class Oyun:
     def __init__(self, b, port, dil="tr", boy=BOYLAR[0][1], tam=True, ayar=False):
-        self.kes = False; self.bulut = {k: json.dumps(dict(t=1, v=v)) for k, v in kayit(dil, tam).items() if k in (ILERLEME, HAK)};   # daha önce eşitlenmiş cihaz
+        self.kes = False; self.bulut = {"deneme-kaydi": json.dumps(dict(t=1, v="1"))};   # iCloud dolu: eşitleme ilk indirmeyi beklemez
         self.ctx = b.new_context(viewport=dict(width=boy[0], height=boy[1]), service_workers="block"); c = self.ctx
         c.expose_function("__bulutYaz", lambda j: None if self.kes else self.bulut.update(json.loads(j))); c.expose_function("__bulutOku", lambda: json.dumps(self.bulut))
         c.route("**/*", lambda r: r.continue_() if r.request.url.startswith(("http://127.0.0.1", "data:", "blob:")) else r.abort())
