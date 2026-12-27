@@ -186,6 +186,9 @@ canvas.full{position:absolute;left:0;top:0}
 #rotate{display:none;position:fixed;inset:0;background:#0d120e;color:var(--cream);align-items:center;justify-content:center;text-align:center;font-size:18px;z-index:99;padding:30px}
 /* dil sorusu dikte açılınca ardındaki "yan çevir" yazısı seçilmesin (soru %94 örtü) */
 @media (orientation:portrait) and (max-width:900px){#rotate{display:flex}#dilSoru{background:#0a0814!important}}
+/* oyun kolunun seçim çerçevesi: sarı halka koyu halkanın üstünde, açık kâğıtta da gece sahnesinde de görünür (yalnız kol bağlıyken) */
+html .kol-odak{box-shadow:0 0 0 9px rgba(12,10,20,.92)!important}
+html #ilist .kol-odak{outline-offset:-4px!important;box-shadow:inset 0 0 0 5px rgba(12,10,20,.92)!important}   /* mektup listesi dışarı taşanı keser */
 </style>
 </head>
 <body>
@@ -1437,9 +1440,9 @@ function openPrep(i,endless){
   document.getElementById('prT').textContent=endless?'Sefer Hazırlığı · ♾ Sonsuz Dalga':'Sefer Hazırlığı · Bölüm '+(i+1)+' · '+L.ad;
   const fr=document.getElementById('prFoes');fr.innerHTML='';
   const ids=Object.keys(L.pool).sort((a,b)=>L.pool[b]-L.pool[a]).slice(0,10);
-  ids.forEach(id=>{const d=document.createElement('div');d.className='pfoe';d.title=FOES[id].ad;d.appendChild(foeIcon(id,48,52));d.onclick=()=>{document.getElementById('prInfo').textContent=FOES[id].ad+(FOES[id].armor?' · zırhlı':'')+(FOES[id].ranged?' · uzaktan saldırır':'');};fr.appendChild(d);});
+  ids.forEach(id=>{const d=document.createElement('div');d.className='pfoe';d.dataset.kol='';d.title=FOES[id].ad;d.appendChild(foeIcon(id,48,52));d.onclick=()=>{document.getElementById('prInfo').textContent=FOES[id].ad+(FOES[id].armor?' · zırhlı':'')+(FOES[id].ranged?' · uzaktan saldırır':'');};fr.appendChild(d);});
   const bs=endless?L.bossPool:[L.boss,L.boss2].filter(Boolean);
-  bs.forEach(id=>{const d=document.createElement('div');d.className='pfoe boss';d.title=FOES[id].ad;d.appendChild(foeIcon(id,48,52));d.onclick=()=>{document.getElementById('prInfo').textContent='☠ Dev: '+FOES[id].ad;};fr.appendChild(d);});
+  bs.forEach(id=>{const d=document.createElement('div');d.className='pfoe boss';d.dataset.kol='';d.title=FOES[id].ad;d.appendChild(foeIcon(id,48,52));d.onclick=()=>{document.getElementById('prInfo').textContent='☠ Dev: '+FOES[id].ad;};fr.appendChild(d);});
   const M=!endless&&MODS[L.mod];document.getElementById('prInfo').textContent=endless?'Kule yıkılmaz; dalgalar gittikçe güçlenir, her 5 dalgada bir dev gelir. Dayanabildiğin kadar dayan.':(M?M.ic+' '+M.ad+': '+M.d:'Bir birliğe ya da güce dokun, ne işe yaradığını gör.');
   renderPrep();document.getElementById('ovLv').classList.remove('on');document.getElementById('ovPrep').classList.add('on');rhGoster('prep');
 }
@@ -1697,6 +1700,7 @@ on('bRhTamam',rhTamam);on('bRhKapat',rhKapat);
       if(acikMi('ovPrep'))return el('prGo');if(acikMi('ovLv'))return el('lvGo');
       return cur==='menu'?el('bPlay'):cur==='levels'?document.querySelector('.lv.cur')||el('bCur'):cur==='help'?el('bHelpBack'):null;},
     geriMenu:()=>{
+      const bil=el('bilOrtakH');if(bil){bil.click();return true;}
       const o=document.elementFromPoint(innerWidth/2,innerHeight/2);if(o&&!o.closest('#wrap')&&o!==document.body&&o!==document.documentElement)return false; // başka pencere (Oyunlarımız) açık: çekirdek onun kapat düğmesini bulur
       if(rhAcik)rhTamam();else if(acikMi('ovAsk')){const g=el('askActs').querySelector('.btn.gray');if(!g)return false;g.click();}
       else if(cur==='battle'){if(!B||B.over||acikMi('ovRes'))return false;setPause(false);}
