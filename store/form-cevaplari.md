@@ -9,7 +9,7 @@
   - Korku: Hafif (gece, yaratıklar). Ürkütücü sahne yok.
   - Cinsellik, çıplaklık, küfür, uyuşturucu/alkol/tütün, kumar: Hayır
   - Kullanıcı etkileşimi, sohbet, içerik paylaşımı, konum paylaşımı: Hayır
-  - Dijital satın alma: Hayır
+  - Dijital satın alma: Evet (tek seferlik Tam Sürüm, 1,99 $; rastgele içerik yok)
   - Beklenen sonuç: PEGI 7 / ESRB Everyone 10+ civarı
 - **Hedef kitle:** 13 yaş ve üzeri (13–15, 16–17, 18+). Çocuklara yönelik değil, böylece "Families" programı ek şartları gelmez.
 - **Veri güvenliği:** Uygulama kullanıcı verisi toplamıyor ya da paylaşmıyor → "Hayır" seçilir, form biter.
@@ -33,8 +33,10 @@
 - **Yaş derecelendirmesi:** Çizgi film veya fantastik şiddet: Seyrek/Hafif. Diğer her şey: Yok. Beklenen: 9+
 - **App Privacy:** Data Not Collected
 - **Şifreleme (Export Compliance):** Hayır. Projeye zaten işlendi (`ITSAppUsesNonExemptEncryption = NO`).
-- **İçerik hakları:** Üçüncü taraf içerik yok. Tüm görseller ve sesler oyun içinde üretiliyor.
+- **İçerik hakları:** Görseller ve müzik bize ait. Ses efektlerinin bir kısmı OpenGameArt CC0, three.js MIT (oyunda Lisanslar ve kaynaklar satırında yazar).
 - **Fiyat:** Mağaza formunda "Ücretsiz" (indirme ücretsiz); oyun içinde Tam Sürüm 1,99 $ · **Erişilebilirlik:** Tüm ülkeler
 - **Destek URL'si:** gizlilik politikası linki (ya da ileride bir web sayfası) · **Pazarlama URL'si:** boş bırakılabilir
-- **İnceleme notu (Review Notes):** "Hisar: Kara Gece is a fully offline side-scrolling fortress defense game. No login, no ads, no in-app purchases, no data collection. Rotate to landscape to play."
+- **Uygulama içi satın alma:** `com.anduv.hisar.tamsurum`, tüketilmeyen, 1,99 $. Sürümle birlikte incelemeye eklenir.
+- **İnceleme notu (Review Notes, 1.3.13):** "Hisar: Kara Gece is a side-scrolling fortress defense game. It works offline. No login, no ads, no data collection. On first launch choose Türkçe or English; hold the device in landscape. The first 38 levels are free. The rest opens with one non-consumable in-app purchase, Full Version (com.anduv.hisar.tamsurum): Main menu > Full Version, or Settings > Full Version. 'Restore purchase' is in Settings. Progress is stored on the device and, on Apple devices, in the player's own iCloud. Notifications are local and optional. Settings > Delete my data erases everything."
+- **1.1.0 reddi (açık):** ret gerekçesi bu depoda ve evren kitabında yazılı değil. Yeniden göndermeden önce App Store Connect → İnceleme mesajı okunur, gerekçe ve cevabı buraya yazılır; o yapılmadan 1.3.13 incelemeye gönderilmez.
 - **Telif:** © 2026 Emre Anduv

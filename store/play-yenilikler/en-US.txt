@@ -1,3 +1,3 @@
-Fixed stutter while music is playing; smooth again.
+In this version: text is easier to read on every screen, the English text is complete, and game controllers are supported.
 
-The first 38 nights are now free: try the game for longer before the Full Version. If you are already past 38, you can play on to the next multiple of 38. Nothing changes if you already own the Full Version.
+Since 1.1.0: a 1923-level campaign and the Endless Wave, new units and powers, the Lake Van region, English; separate music, sound effects and graphics settings. The first 38 levels are free; the rest opens with the one-time Full Version in the game.

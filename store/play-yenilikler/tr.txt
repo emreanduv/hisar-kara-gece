@@ -1,3 +1,3 @@
-Müzik açıkken yaşanan takılma giderildi, oyun yeniden akıcı.
+Bu sürümde: yazılar bütün ekranlarda daha okunaklı, İngilizce metinler tamamlandı, oyun kolu desteği geldi.
 
-İlk 38 gece artık ücretsiz: Tam Sürüm'den önce oyunu daha uzun dene. 38'i çoktan geçtiysen kaldığın yerin üstündeki ilk 38 katına kadar sürersin. Tam Sürüm'ü alanlar için hiçbir şey değişmedi.
+1.1.0'dan bu yana: 1923 bölümlük sefer ve Sonsuz Dalga, yeni birlikler ve güçler, Van Gölü bölgesi, İngilizce; Ayarlar'da müzik, ses efektleri ve grafik ayrı ayrı. İlk 38 bölüm ücretsiz; devamı oyun içinde tek seferlik Tam Sürüm ile açılır.
