@@ -4,10 +4,10 @@
 - Uygulama adı: **Hisar: Kara Gece**
 - Paket / Bundle ID: `com.anduv.hisar`
 - Kategori: Oyun → Strateji (alt tür: Kule / Kale Savunması)
-- Fiyat: 1,99 $ (ücretsiz indirme + oyun içinde tek seferlik Tam Sürüm); reklamsız. Tam Sürüm kilidi henüz kodda yok, gelene kadar oyun tamamen açık (Gelişim Defteri G70 ⏳).
+- Fiyat: 1,99 $ (ücretsiz indirme + oyun içinde tek seferlik Tam Sürüm, `com.anduv.hisar.tamsurum`); reklamsız. İlk 38 bölüm ücretsiz (38 kuralı).
 - Yaş sınıflandırması: Hafif fantastik şiddet (kan yok). Beklenen: Google Play IARC 7+ / PEGI 7, Apple 9+
-- Veri toplama: Yok (ilerleme yalnızca cihazda saklanır)
-- Diller: Türkçe
+- Veri toplama: Yok (ilerleme cihazda, Apple cihazlarında ayrıca oyuncunun kendi iCloud'unda)
+- Diller: Türkçe, İngilizce
 - Destek / iletişim e-postası: emreanduvart@gmail.com
 
 ---
@@ -24,7 +24,7 @@
 Anadolu'da kale savunması
 
 **Uzun açıklama**
-Hisar: Kara Gece, Anadolu efsanelerinden yaratıklara karşı oynanan yandan görünümlü bir kale savunması (tower defense) ve strateji oyunu. Kara Gece çöktü; doğudaki Kara Kule'den inen yaratıklar köylere saldırıyor. Ordunu kur, kaleni savun, Kara Kule'yi yık. Reklamsız, internetsiz, ücretsiz; Hisar'ın kapıları sana emanet, Komutan.
+Hisar: Kara Gece, Anadolu efsanelerinden yaratıklara karşı oynanan yandan görünümlü bir kale savunması (tower defense) ve strateji oyunu. Kara Gece çöktü; doğudaki Kara Kule'den inen yaratıklar köylere saldırıyor. Ordunu kur, kaleni savun, Kara Kule'yi yık. Reklamsız, internetsiz; Hisar'ın kapıları sana emanet, Komutan.
 
 Gulyabaniler, cadılar, kurtbaşılar, demir cinler, Tepegöz, ejder Evren ve en sonunda Erlik Han… Erzağını akıllıca harca, birliklerini sırayla sahaya sür ve Alp Er'le birlikte cepheyi ileri taşı.
 
@@ -42,6 +42,7 @@ Gulyabaniler, cadılar, kurtbaşılar, demir cinler, Tepegöz, ejder Evren ve en
 • Ordugâh'ta kalıcı geliştirmeler: erzak, sur, talim, Alp Er, güç ocağı, sur savunması ve silahhane
 • Yeni başlayanlar için rehber: her şeyle ilk karşılaştığında kısa ipucu, Nasıl Oynanır'da bütün ipuçları
 • Reklam yok, internet gerekmez, veri toplanmaz
+• İlk 38 bölüm ücretsiz; devamı oyun içinde tek seferlik Tam Sürüm (1,99 $) ile açılır, abonelik yok
 
 Kısa oturumlar için ideal: bir bölüm 1–3 dakika sürer.
 
@@ -59,7 +60,7 @@ Tower defense strategy: defend the castle, topple the Black Tower. No ads.
 Anatolian fortress defense
 
 **Full description**
-Hisar: Kara Gece is a side-scrolling castle defense (tower defense) and strategy game against creatures from Anatolian legends. The Black Night has fallen and monsters from the Black Tower are raiding the villages. Build your army, defend your fortress and topple the Black Tower. Free, no ads, works offline; the fortress gates are in your hands, Commander.
+Hisar: Kara Gece is a side-scrolling castle defense (tower defense) and strategy game against creatures from Anatolian legends. The Black Night has fallen and monsters from the Black Tower are raiding the villages. Build your army, defend your fortress and topple the Black Tower. No ads, works offline; the fortress gates are in your hands, Commander.
 
 Gulyabani, witches, wolf-heads, iron djinn, the one-eyed Tepegöz, the dragon Evren and finally Erlik Khan… Spend your supplies wisely, send your troops in waves and push the front line with your hero, Alp Er.
 
@@ -77,8 +78,38 @@ Gulyabani, witches, wolf-heads, iron djinn, the one-eyed Tepegöz, the dragon Ev
 • Permanent upgrades in the War Camp, including fortress defenses and hero weapons
 • Beginner guide: a short tip the first time you meet something new, all tips in How to Play
 • No ads, works offline, no data collected
+• The first 38 levels are free; the rest opens with a one-time Full Version purchase in the game ($1.99), no subscription
 
 ---
+
+## Sürüm 1.3.13 notları (Yenilikler / What's New)
+TestFlight'taki 1.3.12'ye göre ilk bölüm yeter. App Store'da son gönderilen sürüm 1.1.0'dır (reddedildi, yayında sürüm yok); mağazaya giderken iki bölüm birlikte yazılır. Google Play metni: `play-yenilikler/`.
+
+**Türkçe (emojisiz)**
+Bu sürümde:
+• Yazılar menülerde, Ayarlar'da ve savaş ekranında daha okunaklı
+• İngilizce oynarken Türkçe kalan yazılar çevrildi
+• Oyun kolu desteği: birlikler, güçler ve menüler kolla yönetilir
+• Ayarlar küçük ekranda kayar, listenin sürdüğü okla belli olur
+
+1.1.0'dan bu yana:
+• 1923 bölümlük sefer ve Sonsuz Dalga, yeni birlikler ve güçler, Van Gölü bölgesi
+• Oyun artık İngilizce de oynanıyor
+• Müzik, ses efektleri ve grafik Ayarlar'dan ayrı ayrı seçilir
+• İlk 38 bölüm ücretsiz; devamı tek seferlik Tam Sürüm ile açılır
+
+**English (no emoji)**
+In this version:
+• Text is easier to read in the menus, Settings and battle
+• Text that stayed in Turkish while playing in English is now translated
+• Game controller support for units, powers and menus
+• Settings now scroll on small screens, with an arrow when there is more
+
+Since 1.1.0:
+• A 1923-level campaign and the Endless Wave, new units and powers, the Lake Van region
+• The game can now be played in English
+• Music, sound effects and graphics have separate settings
+• The first 38 levels are free; the rest opens with the one-time Full Version
 
 ## Sürüm 1.3.2 notları (Yenilikler / What's New)
 

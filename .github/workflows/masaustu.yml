@@ -55,9 +55,9 @@ jobs:
         with:
           name: "paket-${{ matrix.ad }}"
           path: |
-            desktop/dist/${{ matrix.ad }}-*.zip
-            desktop/dist/${{ matrix.ad }}-*.tar.gz
-            desktop/dist/${{ matrix.ad }}-*.AppImage
+            desktop/dist/hisar-kara-gece-${{ matrix.ad }}-*.zip
+            desktop/dist/hisar-kara-gece-${{ matrix.ad }}-*.tar.gz
+            desktop/dist/hisar-kara-gece-${{ matrix.ad }}-*.AppImage
           if-no-files-found: error
           retention-days: 7
   surum:
@@ -72,6 +72,6 @@ jobs:
       - name: GitHub Release
         env: { GH_TOKEN: "${{ github.token }}", V: "${{ inputs.version_name }}" }
         run: |
-          ls -l paket/windows-*.zip paket/macos-*.zip paket/linux-*.tar.gz paket/linux-*.AppImage   # biri eksikse sürüm açılmaz
-          gh release create "masaustu-$V" -R "$GITHUB_REPOSITORY" --title "Masaüstü $V" --notes "Windows, macOS ve Linux paketleri" --prerelease --target "$GITHUB_SHA" 2>/dev/null || true
-          gh release upload "masaustu-$V" paket/* -R "$GITHUB_REPOSITORY" --clobber
+          cd paket && ls -l hisar-kara-gece-windows-*.zip hisar-kara-gece-macos-*.zip hisar-kara-gece-linux-*.tar.gz hisar-kara-gece-linux-*.AppImage   # biri eksikse sürüm açılmaz
+          gh release create "masaustu-$V" -R "$GITHUB_REPOSITORY" --title "Hisar: Kara Gece $V (masaüstü)" --notes "Hisar: Kara Gece, masaüstü ön sürümü: Windows, macOS ve Linux paketleri" --prerelease --target "$GITHUB_SHA" 2>/dev/null || true
+          gh release upload "masaustu-$V" * -R "$GITHUB_REPOSITORY" --clobber
