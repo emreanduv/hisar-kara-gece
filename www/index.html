@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="tr">
 <head><script src="ses-kurtarici.js?v=6"></script><script src="ses-ayar.js"></script><script src="grafik-ayar.js"></script><script src="titresim.js"></script><script src="oyun-kolu.js"></script><script src="ornek-ses.js"></script><script src="dil-en.js"></script><script src="dil.js"></script>
-<meta charset="utf-8"><script src="esitle.js?v=2"></script>
+<meta charset="utf-8"><script>/* Satın alma hangi kopyadaysa (bu cihaz, yedekler, iCloud) iki tarafta da kalır; oyuncunun seçimi ve "Verilerimi sil" onu götüremez (esitle.js başı) */
+window.ESITLE_HAK={anahtar:'hisar-tam',varMi:(k,v)=>k==='hisar-tam'&&JSON.parse(v).tam===true,geldi(){if(!window.TamSurum)return;TamSurum.tamAc();if(TamSurum.acikMi())TamSurum.kapat(true)}};</script><script src="esitle.js?v=3"></script>
 <script>/* Kayıt eşitleme penceresi (G84): oyunun dili ve ilerleme satırı. Açılamayan kayıt en düşük sayılır, öne seçilmez. */
 window.ESITLE_DIL=()=>localStorage.getItem('mranduv.dil');
 window.ESITLE_OZET=(k,d)=>{const e=d==='en';let s;try{s=JSON.parse(k['hisar_kara_gece_v1'])}catch(h){}if(!s||typeof s!=='object')return{metin:k['hisar_kara_gece_v1']?(e?'Unreadable save':'Açılamayan kayıt'):'',puan:-1};
